@@ -1,9 +1,14 @@
 # Entrega de la sesión 6
 
-Esta carpeta `soporte-observabilidad` es el proyecto principal para trabajar y preparar GitHub. Abre ABRIR_INFORME.html o INFORME_FINAL.md. El ZIP que está junto a esta carpeta es solo una copia empaquetada.
+El proyecto incluye el chatbot, la comparación de prompts y las evidencias de LangSmith y Langfuse.
 
-Completado: prompts remotos, 20 resultados verificados en ambos servicios, revisión asistida validada (8/10 y 6/10), fallo y retraso verificados, masking comprobado sobre datos recuperados de los servidores y evidencias exportadas.
+Para revisar la práctica:
 
-Limitación declarada: sin tarifa monetaria de proveedor para Ollama; cost_usd permanece null. No se configura un precio ficticio. La retención es una política documentada, no una eliminación programada.
+1. Leer `INFORME_FINAL.md` o abrir `ABRIR_INFORME.html` en el navegador.
+2. Consultar las respuestas y la evaluación en `resultados/comparar-9fb0d7f83e/`.
+3. Revisar las capturas de `evidencias/capturas/` y los registros de fallo, retraso y privacidad de `resultados/cierre-remoto/`.
+4. Seguir el `README.md` para instalar y ejecutar el chatbot.
 
-La rúbrica previa y la validación del alumno se conservan en resultados/comparar-9fb0d7f83e/.
+Se evaluaron diez casos por versión: v1 obtuvo 8/10 y v2, 6/10. La valoración se hizo con ayuda de Codex y fue validada por el alumno. La rúbrica y la validación se conservan junto a los resultados.
+
+El informe explica las limitaciones de la práctica, incluido el coste monetario no disponible para Ollama y la política de retención propuesta. Las claves y las bases locales están excluidas de Git.

@@ -1,21 +1,17 @@
 # Sesión 6 · Observabilidad del soporte
 
-## Carpeta principal del proyecto
+Este proyecto amplía el chatbot de soporte de la sesión 5 con Langfuse y LangSmith. Permite seguir las llamadas al modelo y a las herramientas, medir sus tiempos y comparar dos versiones del prompt.
 
-**Trabaja y prepara GitHub desde esta carpeta: `soporte-observabilidad`.** Aquí están el código, tu configuración local, los resultados y las evidencias. El ZIP situado fuera de esta carpeta es solo una copia empaquetada para entrega; no es otro proyecto de trabajo.
+## Documentación y resultados
 
-- [Abrir el informe completo](ABRIR_INFORME.html).
-- [Informe final en Markdown](INFORME_FINAL.md).
+- [Informe final](INFORME_FINAL.md): método, resultados y conclusiones.
+- [Informe en HTML](ABRIR_INFORME.html): versión para abrir en el navegador después de descargar el proyecto.
 - [Comparación de las 20 respuestas](resultados/comparar-9fb0d7f83e/COMPARACION.md).
-- [Evaluación validada](resultados/comparar-9fb0d7f83e/revision.csv).
-- [Evidencias remotas de incidentes y privacidad](resultados/cierre-remoto/).
-- [Capturas de las dos plataformas](evidencias/capturas/).
+- [Puntuaciones y motivos de la evaluación](resultados/comparar-9fb0d7f83e/revision.csv).
+- [Registros de fallo, retraso y privacidad](resultados/cierre-remoto/).
+- [Capturas de LangSmith y Langfuse](evidencias/capturas/).
 
-El `.env` con tus claves se mantiene solo en tu ordenador. `.gitignore` excluye configuración privada, entornos, bases de conversaciones y pruebas preliminares, y permite publicar los dos lotes finales de resultados y las evidencias. `.env.example` es la plantilla sin claves que sí se incluye.
-
-## Estado de la entrega
-
-**Cuentas conectadas, prompts v1/v2 registrados y comparación de 20 respuestas ejecutada y verificada en ambos servicios.** Consulta [el informe del lote](resultados/comparar-9fb0d7f83e/COMPARACION.md). Evaluación asistida validada por el alumno: v1 8/10 y v2 6/10. Incidentes remotos y privacidad verificados. Consulta INFORME_FINAL.md. El coste de Ollama sigue sin tarifa de proveedor disponible; esta limitación se documenta expresamente.
+La comparación obtuvo **8/10 para v1 y 6/10 para v2**, con una evaluación asistida por Codex y validada por el alumno. Las 20 respuestas y las pruebas adicionales se comprobaron en ambas plataformas. Los tiempos y tokens están disponibles; el coste monetario de Ollama se explica como limitación en el informe.
 
 ## Empezar
 
@@ -28,7 +24,7 @@ python -m pip install -r requirements.lock
 python sesion6.py chat
 ```
 
-Tu `.env` local contiene la configuración de tus cuentas y queda excluido de Git. Si mueves el proyecto a otro equipo, copia `.env.example` a `.env`. Nunca subas `.env` a GitHub.
+Antes de ejecutar el chat, copia `.env.example` a `.env` y completa la configuración de las cuentas. Si ya existe un `.env` configurado, consérvalo. Este archivo queda excluido de Git, igual que los entornos y las bases SQLite. La plantilla `.env.example` sí se incluye en el repositorio.
 
 El chat mantiene el contexto del hilo `s6-demo`. Usa `--hilo otro-nombre` para empezar otra conversación. `/salir` termina. La base está en `datos/sesion6.sqlite`, separada de la sesión anterior. Los antiguos archivos 01–05 se conservan para las pruebas de regresión; **la entrada de esta sesión es `sesion6.py`**.
 
@@ -37,7 +33,7 @@ El chat mantiene el contexto del hilo `s6-demo`. Usa `--hilo otro-nombre` para e
 1. Entra en [Langfuse Cloud UE](https://cloud.langfuse.com), crea tu cuenta y un proyecto llamado `sesion-6-soporte`. En la configuración del proyecto crea las API keys. Copia la pública a `LANGFUSE_PUBLIC_KEY` y la secreta a `LANGFUSE_SECRET_KEY` de `.env`. Mantén `LANGFUSE_BASE_URL=https://cloud.langfuse.com` si usas UE. [Documentación de las claves](https://langfuse.com/docs/api-and-data-platform/features/public-api).
 2. Entra en [LangSmith](https://smith.langchain.com), crea tu cuenta y selecciona su región. En Settings > API Keys crea una clave y pégala en `LANGSMITH_API_KEY`. El proyecto de trazas se llama `sesion-6-soporte`. `.env` trae endpoint UE; si tu cuenta es US, usa `https://api.smith.langchain.com`. [Configuración oficial](https://reference.langchain.com/python/langsmith).
 3. Mantén proyectos privados. No publiques trazas ni prompts; `registrar-prompts` crea prompts privados de LangSmith. Da acceso al profesor solo si corresponde; puedes entregar capturas filtradas.
-4. No pegues claves en el chat. La aplicación carga `.env` desde su propia carpeta.
+4. Guarda las claves en `.env`. La aplicación carga ese archivo desde su propia carpeta.
 
 ## Recorrido de la práctica
 
@@ -64,9 +60,9 @@ python sesion6.py incidentes --observabilidad both --fuente remote
 python sesion6.py privacidad --observabilidad both --fuente remote
 ```
 
-`prompts/remotos.json` guarda el commit exacto de LangSmith, la versión numérica de Langfuse y SHA-256. En modo remoto ambos textos se descargan y se verifica su igualdad; el texto verificado se utiliza como mensaje de sistema en las llamadas de respuesta. El clasificador conserva sus instrucciones fijas. Cada resultado identifica versión, origen y hash. No se usa un alias mutable como `latest`.
+`prompts/remotos.json` guarda el commit de LangSmith, la versión de Langfuse y el hash SHA-256 de cada prompt. El modo remoto descarga ambos textos, comprueba que coinciden y usa ese contenido como mensaje de sistema. Cada resultado conserva estos datos para poder identificar el prompt utilizado. El clasificador mantiene sus instrucciones fijas.
 
-Los archivos `prompts/v1.txt` y `v2.txt` son candidatos preparados; v2 añade formato, fuente y tratamiento de errores. No implica que v2 sea mejor hasta revisar la evaluación. Una vez registrados, no cambies el texto durante el experimento. Un cambio exige un nuevo registro/experimento, sin reutilizar el test para optimizar.
+Los archivos `prompts/v1.txt` y `v2.txt` contienen las versiones comparadas. v2 añade instrucciones sobre formato, fuentes y errores. Para repetir la comparación, hay que mantener esos textos; si se modifica un prompt, debe registrarse como una nueva versión y evaluarse en una prueba aparte. Los casos de desarrollo sirven para ajustar las instrucciones sin usar los del test.
 
 ## Resultados y métricas
 
@@ -75,11 +71,11 @@ Cada ejecución crea una carpeta distinta en `resultados/`, con JSON completo y 
 - `duration_s`: tiempo del grafo, excluye descarga del prompt y vaciado de telemetría. No sumes duración de nodos y sus hijos.
 - `steps`: duración de cada nodo, llamada al modelo y herramienta. Incluye la clasificación y la redacción adicional heredadas de S5.
 - `tool_count`: intentos admitidos, incluidos fallos. `errors` incluye errores controlados aunque el turno termine.
-- Tokens: se agregan TODAS las llamadas al modelo del turno. Si alguna no informa consumo, el total es `null`.
-- Coste: con Ollama no se recibe precio de proveedor; `null` significa no disponible, no cero. No incluye electricidad/hardware. Si dispones de una tarifa justificable, configura las dos tarifas en `.env`; el resultado será una **estimación** identificada como tal. Para ver coste en los paneles, configura allí el precio del modelo con una fuente justificable y captura esa configuración. Este punto queda pendiente; no se inventa una tarifa.
+- Tokens: se suman todas las llamadas al modelo del turno. Si alguna no informa consumo, el total es `null`.
+- Coste: Ollama no proporciona un precio por token, por lo que el valor es `null`. La limitación y la posibilidad de usar tarifas justificadas se explican en el informe final.
 - `quality`: pendiente (`null`/vacío) hasta revisión manual. La mera presencia de texto no acredita calidad.
 
-Rellena `quality` (0/1) y `quality_reason` en `revision.csv`, sin cambiar respuestas ni métricas. Después:
+La evaluación de esta entrega ya está completada. Para evaluar una nueva ejecución, rellena `quality` (0/1) y `quality_reason` en su `revision.csv`, conservando las respuestas y las métricas. Después genera el resumen:
 
 ```bash
 python resumen.py resultados/comparar-ID/revision.csv
@@ -89,9 +85,9 @@ Genera un resumen con aciertos/revisados, cobertura, latencia, errores y datos a
 
 ## Privacidad y retención
 
-Se utiliza `Client(hide_inputs=..., hide_outputs=..., hide_metadata=...)` de LangSmith y `mask` + `mask_otel_spans` de Langfuse. Filtra correos, secretos de prueba y campos sensibles; no es un detector universal de datos personales. Solo usar datos sintéticos, incluidos los identificadores de hilo. Las claves se leen del entorno y nunca se incluyen en metadata.
+LangSmith filtra las entradas, salidas y metadatos con `Client(hide_inputs=..., hide_outputs=..., hide_metadata=...)`. Langfuse utiliza `mask` y `mask_otel_spans`. El filtrado cubre correos, secretos de prueba y campos sensibles, tanto en las trazas como en los resultados exportados.
 
-El masking se aplica a telemetría y a los resultados exportados. **No transforma el historial SQLite ni la entrada al modelo.** Ollama corre localmente con la configuración de ejemplo. No publiques las bases SQLite. Retención propuesta para esta práctica: trazas y resultados sintéticos durante 30 días o hasta corregir la entrega; después eliminarlos del proyecto, copias locales y papelera según opciones de cada servicio. Es una política propuesta, no una regla ya configurada. Limita acceso al alumno y profesor.
+Las pruebas usan datos ficticios. El filtrado no modifica lo que recibe el modelo ni el historial SQLite, así que las bases locales quedan fuera de Git. El alcance de la comprobación, los permisos y la política de retención propuesta se detallan en [el informe final](INFORME_FINAL.md).
 
 ## Validación y procedencia
 

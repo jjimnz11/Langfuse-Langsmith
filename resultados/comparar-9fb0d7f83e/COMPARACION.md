@@ -23,20 +23,20 @@ Prompt en los dos gestores: `soporte-s6-fd0805da`. En Langfuse son las versiones
 
 Los errores registrados son respuestas `no_encontrado`, no caídas del programa. Los casos 04 y 08 piden datos inexistentes deliberadamente, por lo que un error de herramienta puede acompañar una respuesta correcta. En v2 hay otro no_encontrado en el caso 05 porque el modelo eligió un ID que el usuario no había dado.
 
-La menor latencia media de v2 no acredita mayor calidad ni una mejora estadística: es una sola pasada, con efectos de calentamiento del modelo. v2 consume más tokens totales. No se inventan precios para Ollama: coste no disponible no equivale a cero.
+v2 tardó algo menos de media, pero consumió más tokens. Solo se hizo una ejecución por caso y versión, y los tiempos pueden depender de que el modelo ya estuviera cargado. Por eso no se puede concluir que v2 sea más rápida de forma general. El coste monetario figura como no disponible porque Ollama no proporciona una tarifa por token.
 
-## Hallazgos de calidad
+## Qué muestran las respuestas
 
 - Ambas versiones inventan un identificador de consulta cuando falta el ID (caso 05). Debían pedirlo al usuario.
-- v2 omite pasos de ayuda en el caso 07 y no ejecuta la segunda herramienta en el caso 09.
+- v2 da ayuda incompleta en los casos 06 y 07 y no ejecuta la segunda herramienta en el caso 09.
 - Ambas recuerdan el nombre Alex en un hilo con un turno previo.
-- v1 resuelve la consulta combinada de ticket y ayuda, aunque su respuesta final omite el ID A-10. Ese matiz debe revisarse con la rúbrica.
+- v1 resuelve la consulta combinada de ticket y ayuda, pero omite el ID A-10 en la respuesta. Se valoró como fallo porque la rúbrica exige identificar la fuente.
 
-No hay base para declarar ganadora a v2 solo por tener más instrucciones. La revisión asistida validada obtiene 8/10 para v1 y 6/10 para v2 según la rúbrica fijada.
+Las instrucciones adicionales de v2 no mejoraron las respuestas en estos casos. Según la rúbrica, v1 obtuvo 8/10 y v2, 6/10.
 
 ## Evaluación validada
 
-El alumno validó expresamente la revisión asistida por Codex: **v1 8/10 y v2 6/10**. No se presenta como revisión humana independiente. Los motivos y las puntuaciones están en revision.csv y resultados-evaluados.json; resultados.json conserva los datos originales sin puntuación. VALIDACION_EVALUACION.md documenta el método y la validación.
+La valoración se hizo con ayuda de Codex y fue validada por el alumno. Los motivos y las puntuaciones están en `revision.csv` y `resultados-evaluados.json`; `resultados.json` conserva los datos originales sin puntuación. El método y la validación se explican en `VALIDACION_EVALUACION.md`.
 
 En v1 fallan los casos 05 y 09; en v2 fallan 05, 06, 07 y 09. En el caso 09 de v1 se aplica estrictamente el criterio de identificar la fuente: da la ayuda pero omite A-10.
 

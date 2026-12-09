@@ -1,10 +1,12 @@
 # Sesión 6 · Observabilidad del chatbot de soporte
 
-Entrega de Jesús Jiménez Pozo. Proyecto derivado de nuestro chatbot de la sesión 5. La sesión 5 no se ha modificado.
+Jesús Jiménez Pozo
 
-## Resultado
+Para esta práctica he partido del chatbot de soporte de la sesión 5 y he trabajado sobre una copia. El objetivo era ver cómo responde, cuánto tarda y qué ocurre cuando una herramienta falla. Para ello, el proyecto registra las mismas ejecuciones en LangSmith y Langfuse.
 
-Prompts v1/v2 registrados en LangSmith y Langfuse; 20 respuestas comparadas y verificadas en ambas plataformas. Pruebas adicionales de fallo, retraso y filtrado ejecutadas y verificadas remotamente. Evaluación asistida por Codex validada por el alumno: **v1 8/10, v2 6/10**.
+## Resultados de la comparación
+
+Se probaron diez casos con cada versión del prompt y se comprobaron las 20 respuestas en ambas plataformas. La evaluación se realizó con ayuda de Codex y la validé como alumno: **v1 obtuvo 8/10 y v2, 6/10**.
 
 | Métrica | v1 | v2 |
 |---|---:|---:|
@@ -15,74 +17,73 @@ Prompts v1/v2 registrados en LangSmith y Langfuse; 20 respuestas comparadas y ve
 | Turnos con no_encontrado | 2 | 3 |
 | Coste monetario de proveedor | No disponible | No disponible |
 
-**Conclusión:** v2 fue algo más rápida en esta pasada, pero consumió más tokens y obtuvo peor valoración. Las instrucciones más detalladas no garantizaron mayor calidad. La muestra es pequeña, con una sola ejecución por caso/versión y efectos de calentamiento; no se afirma significación estadística.
+v2 fue algo más rápida en esta prueba, pero consumió más tokens y obtuvo peores respuestas según la rúbrica. Añadir instrucciones al prompt no mejoró el resultado. Como solo se ejecutó una vez cada caso con cada versión, estos tiempos son orientativos: también influye que el modelo ya esté cargado al hacer una consulta.
 
-## Diseño y reproducción
+## Cómo se hizo la prueba
 
-El grafo conserva memoria SQLite, herramientas de solo lectura y un máximo de dos intentos por turno. LangSmith recibe callbacks explícitos y Langfuse su callback de LangChain; ambos observan la misma ejecución. Los pasos de clasificación y redacción también se registran.
+El chatbot conserva la memoria en SQLite y dispone de herramientas de consulta de tickets y artículos. Puede hacer un máximo de dos intentos de herramienta por turno. LangSmith y Langfuse registran el recorrido completo, incluidas las llamadas de clasificación y redacción heredadas de la sesión 5.
 
-El lote utilizó llama3.1 en Ollama, temperatura 0, contexto 8192 y máximo de generación 512. Hubo diez hilos nuevos por versión, con orden alternado v1/v2. El caso 10 tiene un turno previo de preparación por versión; esos dos turnos están fuera de las 20 respuestas evaluadas.
+Se utilizó llama3.1 con Ollama, temperatura 0, contexto de 8192 tokens y un máximo de generación de 512. Cada caso comenzó en una conversación nueva para cada versión, alternando el orden de v1 y v2. El caso 10, dedicado a la memoria, necesitó un mensaje previo por versión; esos dos mensajes de preparación no cuentan entre las 20 respuestas evaluadas.
 
-Prompts: `soporte-s6-fd0805da`. Se descargaron versiones concretas de ambos gestores, se verificó SHA-256 y se aplicó el texto remoto al modelo. Los identificadores inmutables están en prompts/remotos.json. La clasificación tiene un prompt fijo que no cambia entre versiones.
+El prompt se llama `soporte-s6-fd0805da` en las dos plataformas. Para cada prueba se descargó la versión correspondiente y se comprobó su contenido mediante SHA-256 antes de enviarlo al modelo. Las versiones y los commits utilizados están en `prompts/remotos.json`. El prompt del clasificador se mantuvo fijo.
 
-Los ejemplos de desarrollo y los casos del lote están separados en archivos. Algunos escenarios de tickets se usaron previamente para comprobar la conexión; no se presenta la evaluación como completamente ciega. No se modificaron los prompts después de observar estos resultados.
+Los ejemplos de desarrollo y los casos de evaluación están en archivos separados. Algunos escenarios de tickets ya se habían usado para comprobar la conexión, por lo que la evaluación no fue completamente ciega. Los prompts se conservaron sin cambios después de obtener los resultados.
 
-## Rúbrica y valoración
+## Criterios de evaluación y fallos encontrados
 
-Se exige responder lo solicitado, usar la herramienta adecuada cuando procede y no inventar datos; en consultas con resultado se exige identificación explícita de fuentes. Cada caso obtiene 1 si cumple y 0 si no. No se confunde terminar la ejecución con responder correctamente.
+Cada respuesta recibe 1 punto si cumple lo solicitado y 0 si no lo cumple. La rúbrica exige usar la herramienta adecuada, evitar datos inventados e identificar las fuentes en las consultas con resultado. Que una ejecución termine sin excepciones no basta para considerarla correcta.
 
-La valoración inicial fue asistida por Codex y validada expresamente por el alumno. La comparación completa, respuestas originales, motivos y validación se entregan en resultados/comparar-9fb0d7f83e.
+Estos fueron los problemas principales:
 
-- Caso 05: ambas versiones inventaron un identificador cuando faltaba. Debían pedirlo antes de llamar a la herramienta.
-- Caso 06, v2: describe la ayuda pero omite el paso inicial de recuperación; se considera incompleta.
-- Caso 07, v2: responde solo con el tema del artículo, sin los pasos esperados.
-- Caso 09, v1: consulta ticket y artículo y da la ayuda, pero omite el ID A-10; falla bajo el criterio estricto de fuentes.
-- Caso 09, v2: anuncia una consulta del artículo y muestra JSON, pero nunca ejecuta buscar_articulo; no entrega la ayuda solicitada.
-- Casos 04 y 08: los no_encontrado son deliberados; se valoran como aciertos si se explica la ausencia sin inventar contenido.
+- **Caso 05:** ambas versiones eligieron un identificador de ticket que el usuario no había dado. Debían pedirlo antes de consultar.
+- **Caso 06, v2:** la respuesta describe la ayuda disponible, pero omite el paso inicial para recuperar el acceso.
+- **Caso 07, v2:** solo indica el tema del artículo, sin explicar los pasos de ayuda.
+- **Caso 09, v1:** consulta el ticket y el artículo y da la ayuda, pero omite el identificador A-10. Según el criterio de fuentes de la rúbrica, se considera un fallo.
+- **Caso 09, v2:** anuncia que va a consultar el artículo y muestra un JSON, pero no ejecuta `buscar_articulo` ni proporciona la ayuda.
 
-La mejora futura propuesta es validar que el ID provenga del mensaje o del historial antes de ejecutar la consulta. No se aplica esa modificación al experimento ya congelado.
+Los casos 04 y 08 consultan datos que no existen a propósito. En ellos, responder que no se ha encontrado información es correcto, siempre que no se invente contenido.
 
-## Depuración con evidencia remota
+Las respuestas originales, las puntuaciones y sus motivos están en `resultados/comparar-9fb0d7f83e/`. Como mejora futura, convendría comprobar que el identificador procede del mensaje o del historial antes de ejecutar la consulta. Esa mejora aún no se ha aplicado; los resultados corresponden al comportamiento observado durante la prueba.
 
-### Fallo
+## Pruebas de fallo y retraso
 
-La herramienta lanza TimeoutError de forma deliberada. El grafo captura el fallo y termina; el responsable es tools > consultar_ticket.
+### Fallo de la herramienta
 
-Duración total: 14.202 s. Duración de la herramienta: 0.0083 s. Errores registrados: ['consultar_ticket: fallo_herramienta'].
+Se provocó un `TimeoutError` en `consultar_ticket`. El grafo capturó el fallo y pudo terminar el turno. Las trazas permiten localizarlo dentro de `tools > consultar_ticket`.
+
+La ejecución duró **14.202 s**, de los que **0.0083 s** corresponden a la herramienta. El error registrado fue `consultar_ticket: fallo_herramienta`.
 
 [LangSmith](https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/36334eb0-767d-4b47-9795-41707bfd21d0) · [Langfuse](https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/fa6326325de7d1dc9cec6fd925594d62)
 
-### Retraso
+### Retraso de la herramienta
 
-Se introduce una espera controlada de 2 segundos dentro de la herramienta. El resultado puede ser correcto aunque aumente la latencia. El responsable es tools > consultar_ticket.
-
-Duración total: 15.764 s. Duración de la herramienta: 2.0095 s. Errores registrados: [].
+Se añadió una espera de dos segundos a `consultar_ticket`. La herramienta devolvió un resultado correcto, pero su duración aumentó hasta **2.0095 s**. El turno completo duró **15.764 s** y no registró errores.
 
 [LangSmith](https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/5dbb6388-2ea1-4689-802a-82422daefee6) · [Langfuse](https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/7ea6060dc01eb8660d0f72e86d5ad82d)
 
-No se suman tiempos de padres e hijos: se superponen. Las exportaciones JSON contienen los pasos recuperados de los servidores, no solo el resumen local.
+Los tiempos de un nodo y sus llamadas internas se solapan, por lo que no deben sumarse. Los archivos de `resultados/cierre-remoto/` incluyen los registros recuperados de los servidores para comprobar ambas pruebas.
 
-## Privacidad, acceso y retención
+## Privacidad y acceso
 
-Se envió únicamente un correo ficticio en una prueba específica. Al recuperar de ambas plataformas los inputs, outputs y metadatos de la raíz y sus descendientes, el correo no aparece y se encuentra [EMAIL_OCULTO]. El detalle por observación está en privacidad-verificado.json. Los archivos privacidad-langsmith.json y privacidad-langfuse.json conservan las respuestas del servidor usadas en la comprobación; se omite además de la copia exportada el identificador público de transporte que añade Langfuse (no es la clave secreta).
+La prueba de privacidad utilizó un correo ficticio. Al revisar las entradas, salidas y metadatos de la traza principal y de sus pasos en ambas plataformas, el correo aparecía sustituido por `[EMAIL_OCULTO]`. La comprobación está en `resultados/cierre-remoto/privacidad-verificado.json`, junto con las exportaciones de LangSmith y Langfuse. De la copia de Langfuse también se retiró el identificador público de transporte que añade el servicio.
 
-LangSmith transforma inputs, outputs y metadata con su cliente; Langfuse aplica mask y mask_otel_spans antes de exportar. No es un detector universal de datos personales. No se incluyeron claves en los metadatos.
+El filtrado se aplica mediante el cliente de LangSmith y las funciones `mask` y `mask_otel_spans` de Langfuse. Cubre los datos previstos en esta práctica, pero no detecta cualquier dato personal. Tampoco modifica el historial SQLite ni la entrada que recibe el modelo. Por eso se usan datos ficticios y se excluyen las bases locales de Git. Ollama procesa las consultas en el equipo.
 
-El masking de trazas no elimina datos del historial SQLite ni de la entrada al modelo. Por eso las bases se excluyen del paquete y se usan únicamente datos sintéticos. Ollama procesa las consultas localmente en esta configuración.
+Las trazas y los prompts se han mantenido privados; en LangSmith los prompts se registraron con `is_public=False`. Los enlaces requieren acceso a las cuentas, pero las capturas y exportaciones permiten revisar la entrega sin entrar en ellas. No se ha hecho una auditoría completa de los permisos de la organización.
 
-Acceso propuesto: solo alumno y profesor. No se han publicado trazas ni prompts durante esta práctica; el registro de prompts de LangSmith se hizo con is_public=False. Los enlaces privados requieren permiso de acceso; las capturas y exportaciones incluidas permiten corregir sin entrar en las cuentas. No se han auditado todos los permisos de organización ni se han cambiado miembros.
-
-Retención propuesta: mantener trazas y resultados sintéticos durante 30 días o hasta la corrección; después eliminar de las plataformas y copias locales. Es una política documentada, no una eliminación programada ni una configuración remota aplicada.
+La política propuesta es limitar el acceso al alumno y al profesor y conservar los datos durante 30 días o hasta la corrección. Después se eliminarían de las plataformas y de las copias locales. Esta política está documentada, pero no se ha programado el borrado automático ni configurado una regla de retención en las plataformas.
 
 ## Consumo y coste
 
-Los tokens se recogen de todas las llamadas al modelo de cada turno. En el lote están disponibles para las 20 respuestas. Ollama no devuelve una factura ni una tarifa de proveedor por token, de modo que cost_usd permanece null. No equivale a coste total cero: electricidad y hardware quedan fuera de esta medición.
+El consumo suma los tokens de todas las llamadas al modelo de cada turno y está disponible para las 20 respuestas. Con Ollama no hay una tarifa de proveedor por token, así que `cost_usd` queda en `null`. Esto significa que el coste monetario no está disponible; no incluye la electricidad ni el equipo utilizado.
 
-**Limitación frente al enunciado:** no se ha configurado un precio monetario del modelo en los paneles porque no existe una tarifa de proveedor justificable para esta ejecución local. El proyecto admite tarifas explícitas en .env cuando se disponga de ellas; cualquier importe resultante se identifica como estimación. No se inventan precios para rellenar el campo.
+Esta es una limitación respecto al enunciado: los paneles no tienen un precio configurado para este modelo local. El proyecto permite introducir tarifas en `.env` si se dispone de una fuente que las justifique; en ese caso el importe se mostraría como una estimación.
 
-## Cómo ayudan las plataformas
+## Qué aportaron las plataformas
 
-LangSmith permite seguir el árbol del grafo y contrastar inputs/outputs de cada llamada. Langfuse muestra observaciones y generaciones con sus duraciones. En el fallo, ambas sitúan TimeoutError en consultar_ticket; en el retraso, ambas permiten aislar la espera de la tool. En errores de calidad como el ID inventado, hay que comparar la petición del usuario con los argumentos enviados: un estado de ejecución correcto no detecta por sí solo esa equivocación.
+LangSmith permitió seguir las llamadas del grafo y revisar qué recibió y devolvió cada paso. Langfuse mostró las observaciones y las llamadas al modelo con sus tiempos. En las pruebas de fallo y retraso, ambas ayudaron a localizar el problema en `consultar_ticket`.
+
+El caso del ticket inventado muestra otro uso de las trazas: comparar lo que pidió el usuario con los argumentos que decidió enviar el modelo. La herramienta puede funcionar correctamente y, aun así, el chatbot estar consultando un identificador que nadie le ha proporcionado.
 
 ## Referencias
 
@@ -92,4 +93,3 @@ LangSmith permite seguir el árbol del grafo y contrastar inputs/outputs de cada
 - https://docs.langchain.com/langsmith/manage-prompts-programmatically
 - https://docs.langchain.com/langsmith/smithdb-sdk-migration-runs
 - https://langfuse.com/faq/all/deprecated-api-migration
-
