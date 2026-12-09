@@ -1,0 +1,85 @@
+[
+  {
+    "timestamp": "2026-12-08T17:51:14.360561+00:00",
+    "query_id": "2873ecfa-ab8a-4884-8dfa-5c5b1f78dfb6",
+    "thread_id": "desarrollo-s6-real",
+    "question": "Hola, ¿qué puedes hacer?",
+    "answer": "¡Hola! Soy el asistente de soporte de Matcheando un Matcha. Puedo ayudarte con cualquier duda o problema relacionado con la plataforma. Puedes consultar tickets anteriores (consultar_ticket) y también buscar artículos de ayuda (buscar_articulo). ¿En qué puedo ayudarte hoy?",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v2",
+    "prompt_source": "local",
+    "prompt_sha256": "7c17a3c456b8c754db91ed1c475a76ef4024af1a54afbfbc8d77abd4051db63b",
+    "duration_s": 8.8744,
+    "tool_count": 0,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 2,
+    "input_tokens": 394,
+    "output_tokens": 79,
+    "total_tokens": 473,
+    "steps": [
+      {
+        "run_id": "01a256c7-d10e-77d4-90f4-7e603fbbfaa6",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 4.33,
+        "error": null
+      },
+      {
+        "run_id": "01a256c7-d10d-707b-b4c3-6d6213204423",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 4.3318,
+        "error": null
+      },
+      {
+        "run_id": "01a256c7-e1fe-76c5-bda1-a3b360b1c7b8",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 4.5332,
+        "error": null
+      },
+      {
+        "run_id": "01a256c7-f3b3-7255-a297-958824ee4d0c",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0,
+        "error": null
+      },
+      {
+        "run_id": "01a256c7-e1fd-742b-9d5e-3c933aaa8c12",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 4.5344,
+        "error": null
+      },
+      {
+        "run_id": "01a256c7-f3b4-732f-939e-589b7190d61a",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0,
+        "error": null
+      },
+      {
+        "run_id": "2873ecfa-ab8a-4884-8dfa-5c5b1f78dfb6",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 8.874,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": null,
+    "langfuse_trace_id": null
+  }
+]

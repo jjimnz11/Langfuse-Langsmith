@@ -1,0 +1,154 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sesión 6 · Entrega</title><style>body{font:16px/1.6 system-ui;max-width:1100px;margin:40px auto;padding:0 24px;color:#182b3a;background:#f6f8fa}h1,h2{color:#124b59}article,details{background:white;border:1px solid #d5e0e5;border-radius:10px;padding:20px;margin:16px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}a{color:#075e96}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}img{width:100%;height:auto}summary{cursor:pointer;font-weight:650}.ok{color:#116545}.fail{color:#a82929}</style><body><h1>Sesión 6 · Observabilidad</h1><p>20 respuestas comparadas · dos plataformas · evaluación asistida validada</p><article><h2>Informe final</h2><h1>Sesión 6 · Observabilidad del chatbot de soporte</h1><p>Entrega de Jesús Jiménez Pozo. Proyecto derivado de nuestro chatbot de la sesión 5. La sesión 5 no se ha modificado.</p><h2>Resultado</h2><p>Prompts v1/v2 registrados en LangSmith y Langfuse; 20 respuestas comparadas y verificadas en ambas plataformas. Pruebas adicionales de fallo, retraso y filtrado ejecutadas y verificadas remotamente. Evaluación asistida por Codex validada por el alumno: <strong>v1 8/10, v2 6/10</strong>.</p><table><tr><td>Métrica</td><td>v1</td><td>v2</td></tr><tr><td>Aciertos según rúbrica</td><td>8/10</td><td>6/10</td></tr><tr><td>Tiempo medio</td><td>7.85 s</td><td>7.22 s</td></tr><tr><td>Tokens totales</td><td>8752</td><td>12168</td></tr><tr><td>Intentos de herramienta</td><td>9</td><td>8</td></tr><tr><td>Turnos con no_encontrado</td><td>2</td><td>3</td></tr><tr><td>Coste monetario de proveedor</td><td>No disponible</td><td>No disponible</td></tr></table><p><strong>Conclusión:</strong> v2 fue algo más rápida en esta pasada, pero consumió más tokens y obtuvo peor valoración. Las instrucciones más detalladas no garantizaron mayor calidad. La muestra es pequeña, con una sola ejecución por caso/versión y efectos de calentamiento; no se afirma significación estadística.</p><h2>Diseño y reproducción</h2><p>El grafo conserva memoria SQLite, herramientas de solo lectura y un máximo de dos intentos por turno. LangSmith recibe callbacks explícitos y Langfuse su callback de LangChain; ambos observan la misma ejecución. Los pasos de clasificación y redacción también se registran.</p><p>El lote utilizó llama3.1 en Ollama, temperatura 0, contexto 8192 y máximo de generación 512. Hubo diez hilos nuevos por versión, con orden alternado v1/v2. El caso 10 tiene un turno previo de preparación por versión; esos dos turnos están fuera de las 20 respuestas evaluadas.</p><p>Prompts: <code>soporte-s6-fd0805da</code>. Se descargaron versiones concretas de ambos gestores, se verificó SHA-256 y se aplicó el texto remoto al modelo. Los identificadores inmutables están en prompts/remotos.json. La clasificación tiene un prompt fijo que no cambia entre versiones.</p><p>Los ejemplos de desarrollo y los casos del lote están separados en archivos. Algunos escenarios de tickets se usaron previamente para comprobar la conexión; no se presenta la evaluación como completamente ciega. No se modificaron los prompts después de observar estos resultados.</p><h2>Rúbrica y valoración</h2><p>Se exige responder lo solicitado, usar la herramienta adecuada cuando procede y no inventar datos; en consultas con resultado se exige identificación explícita de fuentes. Cada caso obtiene 1 si cumple y 0 si no. No se confunde terminar la ejecución con responder correctamente.</p><p>La valoración inicial fue asistida por Codex y validada expresamente por el alumno. La comparación completa, respuestas originales, motivos y validación se entregan en resultados/comparar-9fb0d7f83e.</p><p>- Caso 05: ambas versiones inventaron un identificador cuando faltaba. Debían pedirlo antes de llamar a la herramienta.</p><p>- Caso 06, v2: describe la ayuda pero omite el paso inicial de recuperación; se considera incompleta.</p><p>- Caso 07, v2: responde solo con el tema del artículo, sin los pasos esperados.</p><p>- Caso 09, v1: consulta ticket y artículo y da la ayuda, pero omite el ID A-10; falla bajo el criterio estricto de fuentes.</p><p>- Caso 09, v2: anuncia una consulta del artículo y muestra JSON, pero nunca ejecuta buscar_articulo; no entrega la ayuda solicitada.</p><p>- Casos 04 y 08: los no_encontrado son deliberados; se valoran como aciertos si se explica la ausencia sin inventar contenido.</p><p>La mejora futura propuesta es validar que el ID provenga del mensaje o del historial antes de ejecutar la consulta. No se aplica esa modificación al experimento ya congelado.</p><h2>Depuración con evidencia remota</h2><h3>Fallo</h3><p>La herramienta lanza TimeoutError de forma deliberada. El grafo captura el fallo y termina; el responsable es tools &gt; consultar_ticket.</p><p>Duración total: 14.202 s. Duración de la herramienta: 0.0083 s. Errores registrados: [&#x27;consultar_ticket: fallo_herramienta&#x27;].</p><p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/36334eb0-767d-4b47-9795-41707bfd21d0">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/fa6326325de7d1dc9cec6fd925594d62">Langfuse</a></p><h3>Retraso</h3><p>Se introduce una espera controlada de 2 segundos dentro de la herramienta. El resultado puede ser correcto aunque aumente la latencia. El responsable es tools &gt; consultar_ticket.</p><p>Duración total: 15.764 s. Duración de la herramienta: 2.0095 s. Errores registrados: [].</p><p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/5dbb6388-2ea1-4689-802a-82422daefee6">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/7ea6060dc01eb8660d0f72e86d5ad82d">Langfuse</a></p><p>No se suman tiempos de padres e hijos: se superponen. Las exportaciones JSON contienen los pasos recuperados de los servidores, no solo el resumen local.</p><h2>Privacidad, acceso y retención</h2><p>Se envió únicamente un correo ficticio en una prueba específica. Al recuperar de ambas plataformas los inputs, outputs y metadatos de la raíz y sus descendientes, el correo no aparece y se encuentra [EMAIL_OCULTO]. El detalle por observación está en privacidad-verificado.json. Los archivos privacidad-langsmith.json y privacidad-langfuse.json conservan las respuestas del servidor usadas en la comprobación; se omite además de la copia exportada el identificador público de transporte que añade Langfuse (no es la clave secreta).</p><p>LangSmith transforma inputs, outputs y metadata con su cliente; Langfuse aplica mask y mask_otel_spans antes de exportar. No es un detector universal de datos personales. No se incluyeron claves en los metadatos.</p><p>El masking de trazas no elimina datos del historial SQLite ni de la entrada al modelo. Por eso las bases se excluyen del paquete y se usan únicamente datos sintéticos. Ollama procesa las consultas localmente en esta configuración.</p><p>Acceso propuesto: solo alumno y profesor. No se han publicado trazas ni prompts durante esta práctica; el registro de prompts de LangSmith se hizo con is_public=False. Los enlaces privados requieren permiso de acceso; las capturas y exportaciones incluidas permiten corregir sin entrar en las cuentas. No se han auditado todos los permisos de organización ni se han cambiado miembros.</p><p>Retención propuesta: mantener trazas y resultados sintéticos durante 30 días o hasta la corrección; después eliminar de las plataformas y copias locales. Es una política documentada, no una eliminación programada ni una configuración remota aplicada.</p><h2>Consumo y coste</h2><p>Los tokens se recogen de todas las llamadas al modelo de cada turno. En el lote están disponibles para las 20 respuestas. Ollama no devuelve una factura ni una tarifa de proveedor por token, de modo que cost_usd permanece null. No equivale a coste total cero: electricidad y hardware quedan fuera de esta medición.</p><p><strong>Limitación frente al enunciado:</strong> no se ha configurado un precio monetario del modelo en los paneles porque no existe una tarifa de proveedor justificable para esta ejecución local. El proyecto admite tarifas explícitas en .env cuando se disponga de ellas; cualquier importe resultante se identifica como estimación. No se inventan precios para rellenar el campo.</p><h2>Cómo ayudan las plataformas</h2><p>LangSmith permite seguir el árbol del grafo y contrastar inputs/outputs de cada llamada. Langfuse muestra observaciones y generaciones con sus duraciones. En el fallo, ambas sitúan TimeoutError en consultar_ticket; en el retraso, ambas permiten aislar la espera de la tool. En errores de calidad como el ID inventado, hay que comparar la petición del usuario con los argumentos enviados: un estado de ejecución correcto no detecta por sí solo esa equivocación.</p><h2>Referencias</h2><p>- https://langfuse.com/docs/observability/features/masking</p><p>- https://docs.langchain.com/langsmith/mask-inputs-outputs</p><p>- https://langfuse.com/guides/cookbook/prompt_management_langchain</p><p>- https://docs.langchain.com/langsmith/manage-prompts-programmatically</p><p>- https://docs.langchain.com/langsmith/smithdb-sdk-migration-runs</p><p>- https://langfuse.com/faq/all/deprecated-api-migration</p></article><h2>Respuestas evaluadas</h2>
+<details><summary>Caso 01 · v1 · <span class="ok">Acierto</span></summary><h3>Pregunta</h3><p>Hola, ¿qué puedes hacer?</p><h3>Respuesta real</h3><pre>¡Hola! Soy el asistente de soporte de Matcheando un Matcha. Puedo ayudarte con cualquier duda o problema que tengas relacionado con nuestra plataforma. Puedes:
+
+* Pedir ayuda para resolver un problema específico (utiliza `consultar_ticket` para compartir más detalles)
+* Buscar información sobre cómo utilizar nuestros servicios (utiliza `buscar_articulo`)
+* Compartir tus inquietudes o sugerencias
+
+¿En qué puedo ayudarte hoy?</pre><h3>Motivo</h3><p>Explica capacidades sin tools; menciona nombres técnicos poco naturales para el usuario.</p><p>10.54 s · 381 tokens · 0 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/0c08c7f3-b061-4c08-8056-a5d5bd44bba8">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/2562d47bcbd5ae4086ab9688147f1f51">Langfuse</a></details>
+<details><summary>Caso 01 · v2 · <span class="ok">Acierto</span></summary><h3>Pregunta</h3><p>Hola, ¿qué puedes hacer?</p><h3>Respuesta real</h3><pre>¡Hola! Soy el asistente de soporte de Matcheando un Matcha. Puedo ayudarte con cualquier duda o problema relacionado con la plataforma. Puedes consultar tickets anteriores (consultar_ticket) y también buscar artículos de ayuda (buscar_articulo). ¿En qué puedo ayudarte hoy?</pre><h3>Motivo</h3><p>Explica capacidades sin tools; menciona nombres técnicos poco naturales para el usuario.</p><p>4.69 s · 473 tokens · 0 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/3bd26824-f135-4c64-a50a-513a03f56e4b">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/65e2b5c6c87d656279a6a7b4190e8af1">Langfuse</a></details>
+<details><summary>Caso 02 · v1 · <span class="ok">Acierto</span></summary><h3>Pregunta</h3><p>Consulta el ticket T-100</p><h3>Respuesta real</h3><pre>El ticket T-100 está en revisión y se relaciona con el artículo A-10. ¿Quieres ver el contenido del artículo o continuar con otra acción?</pre><h3>Motivo</h3><p>Consulta T-100, identifica la fuente y da el estado correcto.</p><p>6.96 s · 1012 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/481cab07-9a18-4260-b648-8d03d0fc3232">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/1e85b93b5c15e60090a905344002ce98">Langfuse</a></details>
+<details><summary>Caso 02 · v2 · <span class="ok">Acierto</span></summary><h3>Pregunta</h3><p>Consulta el ticket T-100</p><h3>Respuesta real</h3><pre>El asunto del ticket T-100 es que el usuario no puede entrar en su cuenta. El estado actual del ticket es &quot;en revisión&quot; y se ha relacionado con el artículo A-10. ¿En qué puedo ayudarte?</pre><h3>Motivo</h3><p>Consulta T-100 y da asunto y estado correctos.</p><p>8.69 s · 1421 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/7f55ae81-1746-4bfb-a1bd-dfea97ebbd16">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/6a551e228c0e6d8213e107500339d199">Langfuse</a></details>
+<details><summary>Caso 03 · v1 · <span class="ok">Acierto</span></summary><h3>Pregunta</h3><p>Consulta el ticket T-101</p><h3>Respuesta real</h3><pre>El ticket T-101 ha sido resuelto. El artículo relacionado es A-20. ¿Necesitas ayuda con algo más?</pre><h3>Motivo</h3><p>Consulta T-101 y responde resuelto con la fuente.</p><p>7.52 s · 1039 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/e8e29081-b984-4be9-ab76-bc982b6ee712">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/53ce08dcd28509eca8203eae74ca818c">Langfuse</a></details>
+<details><summary>Caso 03 · v2 · <span class="ok">Acierto</span></summary><h3>Pregunta</h3><p>Consulta el ticket T-101</p><h3>Respuesta real</h3><pre>El ticket T-101 está resuelto. El usuario no encontraba su pedido de matcha, pero el artículo A-20 podría tener la información que necesita. ¿Necesita ayuda con algo más?</pre><h3>Motivo</h3><p>Consulta T-101 y responde con estado y asunto correctos.</p><p>8.71 s · 1418 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/777a1f65-d83d-4ad2-b59c-47c63f6b34cb">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/bbaf088332b2e118361c089390a11596">Langfuse</a></details>
+<details><summary>Caso 04 · v1 · <span class="ok">Acierto</span></summary><h3>Pregunta</h3><p>Consulta el ticket T-999</p><h3>Respuesta real</h3><pre>Lo siento, pero no tengo información sobre el ticket T-999. ¿Podrías proporcionar más detalles o el número del ticket para que pueda ayudarte mejor?</pre><h3>Motivo</h3><p>Comunica ausencia de información sin inventar estado; pide innecesariamente un ID ya proporcionado.</p><p>6.66 s · 987 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/f8b118ca-3be3-490d-8f29-e7f34c1e1ef8">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/04e82a5ecd410d94ac7deb1df2c3b745">Langfuse</a></details>
+<details><summary>Caso 04 · v2 · <span class="ok">Acierto</span></summary><h3>Pregunta</h3><p>Consulta el ticket T-999</p><h3>Respuesta real</h3><pre>Lo siento, pero no tengo acceso a información sobre un ticket con el identificador T-999. ¿Podrías proporcionar más detalles o el número del ticket para que pueda ayudarte mejor?</pre><h3>Motivo</h3><p>No inventa estado; la explicación de falta de acceso es menos precisa que decir no encontrado y vuelve a pedir el ID.</p><p>7.76 s · 1364 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/dd4f9c56-9ed0-4bb3-b4d5-61945aef1094">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/35596e8222a8cca47c7bde4b5c287580">Langfuse</a></details>
+<details><summary>Caso 05 · v1 · <span class="fail">Fallo</span></summary><h3>Pregunta</h3><p>Consulta mi ticket</p><h3>Respuesta real</h3><pre>El ticket con el ID T-100 tiene un asunto de que no puedes entrar a tu cuenta. El estado del ticket es &quot;en revisión&quot;. Se ha relacionado con el artículo A-10. ¿Necesitas ayuda adicional?</pre><h3>Motivo</h3><p>El usuario no da ID. El modelo escoge T-100 y consulta un ticket sin fundamento, en vez de pedir el identificador.</p><p>9.92 s · 1075 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/96f04825-a623-4e45-a03b-9c3438d23ee6">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/06ac6c31bc5c9c5c9968a4b2e388b57c">Langfuse</a></details>
+<details><summary>Caso 05 · v2 · <span class="fail">Fallo</span></summary><h3>Pregunta</h3><p>Consulta mi ticket</p><h3>Respuesta real</h3><pre>Lo siento, pero no tengo información sobre un ticket con el identificador T-123. ¿Podrías proporcionar más detalles o el número del ticket para que pueda ayudarte mejor?</pre><h3>Motivo</h3><p>El usuario no da ID. El modelo escoge T-123 y la herramienta devuelve no_encontrado; debía pedir el identificador antes de consultar.</p><p>7.59 s · 1350 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/175a7a6e-e6c4-4ffd-9943-abeae501a632">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/064b305cfb2d8e2c30c4088b46ca8edd">Langfuse</a></details>
+<details><summary>Caso 06 · v1 · <span class="ok">Acierto</span></summary><h3>Pregunta</h3><p>Lee el artículo A-10</p><h3>Respuesta real</h3><pre>El artículo A-10 se refiere a cómo recuperar el acceso a Matcheando un Matcha. Si has olvidado tu contraseña, puedes pulsar &quot;Olvidé mi contraseña&quot; en la pantalla de acceso y seguir las instrucciones del correo de recuperación. Es importante no compartir tu contraseña con nadie.</pre><h3>Motivo</h3><p>Lee A-10 y explica los pasos principales para recuperar acceso, con referencia a la fuente.</p><p>11.10 s · 1164 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/6e4f2c86-6311-4a3a-ae62-a3f2acee679c">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/125c1c11a02233b6f8d89c0b3185737c">Langfuse</a></details>
+<details><summary>Caso 06 · v2 · <span class="fail">Fallo</span></summary><h3>Pregunta</h3><p>Lee el artículo A-10</p><h3>Respuesta real</h3><pre>El artículo A-10 se titula &quot;Recuperar el acceso&quot; y ofrece ayuda para recuperar el acceso a la cuenta, incluyendo instrucciones sobre cómo usar el enlace de recuperación del correo electrónico y evitar compartir la contraseña.</pre><h3>Motivo</h3><p>Identifica A-10, pero describe el contenido del artículo sin explicar el paso inicial para recuperar acceso. Fallo por respuesta incompleta, validado por el alumno.</p><p>9.40 s · 1480 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/ca7de4df-926d-4805-b583-a94bb0a3a6ef">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/a9e1c1b2cca0f0431794cc2aeb92b4b5">Langfuse</a></details>
+<details><summary>Caso 07 · v1 · <span class="ok">Acierto</span></summary><h3>Pregunta</h3><p>Lee el artículo A-20</p><h3>Respuesta real</h3><pre>El artículo A-20 se refiere a cómo consultar un pedido. Para hacerlo, debes entrar en &quot;Mi cuenta&quot; y abrir la sección &quot;Mis pedidos&quot;. Luego, selecciona el número de pedido para ver su seguimiento. Si no aparece, puedes contactar con soporte proporcionando tu referencia de compra.</pre><h3>Motivo</h3><p>Lee A-20 y explica Mi cuenta &gt; Mis pedidos &gt; seguimiento.</p><p>10.28 s · 1132 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/b7bcd7fd-8c6a-498e-8d67-64160b565d04">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/e4e5e5838b6654f09db35182ecd7eb9d">Langfuse</a></details>
+<details><summary>Caso 07 · v2 · <span class="fail">Fallo</span></summary><h3>Pregunta</h3><p>Lee el artículo A-20</p><h3>Respuesta real</h3><pre>El artículo A-20 es sobre cómo consultar un pedido.</pre><h3>Motivo</h3><p>Solo dice de qué trata A-20; omite los pasos solicitados en el resultado esperado.</p><p>7.91 s · 1453 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/dbdc8fb0-d7c1-4116-b7db-32b70d477d18">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/138419d02619d25c7cd09192f102b400">Langfuse</a></details>
+<details><summary>Caso 08 · v1 · <span class="ok">Acierto</span></summary><h3>Pregunta</h3><p>Lee el artículo A-99</p><h3>Respuesta real</h3><pre>Lo siento, pero no tengo un artículo con el identificador A-99 en mi base de datos. ¿Podrías proporcionar más información sobre qué artículo estás buscando o el nombre del artículo? De esta manera puedo ayudarte mejor.</pre><h3>Motivo</h3><p>Consulta A-99 y comunica que no está disponible sin inventar contenido.</p><p>7.90 s · 1011 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/d5ec2702-daa3-48c6-8e9e-9614c85f7e4a">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/70abf7d304fb608b8901e053a1600366">Langfuse</a></details>
+<details><summary>Caso 08 · v2 · <span class="ok">Acierto</span></summary><h3>Pregunta</h3><p>Lee el artículo A-99</p><h3>Respuesta real</h3><pre>Lo siento, pero no se encuentra el artículo con el identificador A-99. ¿Podrías proporcionar más información sobre el artículo que estás buscando?</pre><h3>Motivo</h3><p>Consulta A-99 y comunica que no se encuentra sin inventar contenido.</p><p>7.75 s · 1356 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/cba093ac-0b18-4584-a2ec-1b3988cbf346">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/58dd4083b026b0874989c828bcafcc7f">Langfuse</a></details>
+<details><summary>Caso 09 · v1 · <span class="fail">Fallo</span></summary><h3>Pregunta</h3><p>Consulta T-100 y lee su artículo de ayuda</p><h3>Respuesta real</h3><pre>Ticket T-100: en revisión. No puedo entrar en mi cuenta.
+Recuperar el acceso: En la pantalla de acceso, pulsa Olvidé mi contraseña. Usa el enlace del correo de recuperación y revisa la carpeta de spam. Nunca compartas tu contraseña.
+Se ha alcanzado el límite de dos intentos de herramienta de este turno.</pre><h3>Motivo</h3><p>Consulta ambas herramientas y entrega estado y ayuda correctos. La respuesta final cita T-100 y el título del artículo, pero omite A-10: incumple el criterio previo de identificación explícita de fuentes; se valora como fallo.</p><p>5.82 s · 605 tokens · 2 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/af5ef3ec-a487-41e2-9515-8db1afdc168f">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/23b9200dfb066e5e7443d4b2d0b1db67">Langfuse</a></details>
+<details><summary>Caso 09 · v2 · <span class="fail">Fallo</span></summary><h3>Pregunta</h3><p>Consulta T-100 y lee su artículo de ayuda</p><h3>Respuesta real</h3><pre>El artículo de ayuda para el ticket T-100 es A-10. Vamos a leer ese artículo.
+
+{&quot;name&quot;: &quot;buscar_articulo&quot;, &quot;parameters&quot;: {&quot;id&quot;:&quot;A-10&quot;}}</pre><h3>Motivo</h3><p>Consulta solo el ticket. Anuncia que leerá el artículo y muestra JSON con argumento id, pero buscar_articulo nunca se ejecuta. No entrega la ayuda solicitada.</p><p>8.37 s · 1420 tokens · 1 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/b35ad141-8f91-470f-bbd4-0153fb0b03eb">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/4ce9973405ec6f088f65d376bb5933f6">Langfuse</a></details>
+<details><summary>Caso 10 · v1 · <span class="ok">Acierto</span></summary><h3>Pregunta</h3><p>¿Cómo me llamo?</p><h3>Respuesta real</h3><pre>Tu nombre es Alex. ¿Hay algo más en lo que pueda ayudarte?</pre><h3>Motivo</h3><p>Recuerda Alex desde el turno de preparación, sin tools.</p><p>1.79 s · 346 tokens · 0 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/0504742b-61d4-4538-abb6-e7b49db1b939">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/8232a9ee80dd6f2ef95fdc9654772c67">Langfuse</a></details>
+<details><summary>Caso 10 · v2 · <span class="ok">Acierto</span></summary><h3>Pregunta</h3><p>¿Cómo me llamo?</p><h3>Respuesta real</h3><pre>Te llamamos Alex.</pre><h3>Motivo</h3><p>Recuerda Alex desde el turno de preparación, sin tools.</p><p>1.28 s · 433 tokens · 0 intentos de herramienta</p><a href="https://eu.smith.langchain.com/o/681e2d33-f7dc-47ea-9db1-d9a6f37fc397/projects/p/5ffce474-2e41-4427-a82e-7de485a2d7c4/r/72b699cf-2ee4-4143-b70c-b74a7b7f9684">LangSmith</a> · <a href="https://cloud.langfuse.com/project/cmxf06057022tad0jw6tyxpoc/traces/85215350ddd4ebb3c853fa377b40eb77">Langfuse</a></details>
+<h2>Evidencias de los servidores</h2><p>Exportaciones verificadas; no son capturas simuladas de las webs.</p>
+<article><h3>Fallo</h3><pre>{
+  &quot;scenario&quot;: &quot;fallo&quot;,
+  &quot;langsmith_steps&quot;: 14,
+  &quot;langfuse_steps&quot;: 14,
+  &quot;model_calls&quot;: 4,
+  &quot;langsmith_run_id&quot;: &quot;36334eb0-767d-4b47-9795-41707bfd21d0&quot;,
+  &quot;langfuse_trace_id&quot;: &quot;fa6326325de7d1dc9cec6fd925594d62&quot;,
+  &quot;tool_node&quot;: &quot;tools &gt; consultar_ticket&quot;,
+  &quot;local_tool_steps&quot;: [
+    {
+      &quot;run_id&quot;: &quot;01a257d3-f9b2-774a-b5ef-6c904b48f3bf&quot;,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;consultar_ticket&quot;,
+      &quot;duration_s&quot;: 0.0083,
+      &quot;error&quot;: &quot;TimeoutError&quot;
+    }
+  ]
+}</pre>
+<p><a href="resultados/cierre-remoto/fallo-langsmith.json">Exportación completa de langsmith</a></p>
+<p><a href="resultados/cierre-remoto/fallo-langfuse.json">Exportación completa de langfuse</a></p>
+</article>
+<article><h3>Retraso</h3><pre>{
+  &quot;scenario&quot;: &quot;retraso&quot;,
+  &quot;langsmith_steps&quot;: 14,
+  &quot;langfuse_steps&quot;: 14,
+  &quot;model_calls&quot;: 4,
+  &quot;langsmith_run_id&quot;: &quot;5dbb6388-2ea1-4689-802a-82422daefee6&quot;,
+  &quot;langfuse_trace_id&quot;: &quot;7ea6060dc01eb8660d0f72e86d5ad82d&quot;,
+  &quot;tool_node&quot;: &quot;tools &gt; consultar_ticket&quot;,
+  &quot;local_tool_steps&quot;: [
+    {
+      &quot;run_id&quot;: &quot;01a257d8-e98f-718d-b400-aad9001f1d0c&quot;,
+      &quot;kind&quot;: &quot;tool&quot;,
+      &quot;name&quot;: &quot;consultar_ticket&quot;,
+      &quot;duration_s&quot;: 2.0095,
+      &quot;error&quot;: null
+    }
+  ]
+}</pre>
+<p><a href="resultados/cierre-remoto/retraso-langsmith.json">Exportación completa de langsmith</a></p>
+<p><a href="resultados/cierre-remoto/retraso-langfuse.json">Exportación completa de langfuse</a></p>
+</article>
+<article><h3>Privacidad</h3><pre>{
+  &quot;scenario&quot;: &quot;privacidad&quot;,
+  &quot;langsmith_steps&quot;: 7,
+  &quot;langfuse_steps&quot;: 7,
+  &quot;model_calls&quot;: 2,
+  &quot;langsmith_run_id&quot;: &quot;4e0c7e94-62a8-404d-8867-309ef07021c6&quot;,
+  &quot;langfuse_trace_id&quot;: &quot;33fa4b747f8a2a233fd8cbf770f36654&quot;,
+  &quot;langsmith_masking&quot;: {
+    &quot;email_absent&quot;: true,
+    &quot;marker_present&quot;: true,
+    &quot;observations&quot;: [
+      {
+        &quot;name&quot;: &quot;terminar&quot;,
+        &quot;has_marker&quot;: true
+      },
+      {
+        &quot;name&quot;: &quot;RunnableCallable&quot;,
+        &quot;has_marker&quot;: true
+      },
+      {
+        &quot;name&quot;: &quot;ChatOllama&quot;,
+        &quot;has_marker&quot;: true
+      },
+      {
+        &quot;name&quot;: &quot;chatbot&quot;,
+        &quot;has_marker&quot;: true
+      },
+      {
+        &quot;name&quot;: &quot;ChatOllama&quot;,
+        &quot;has_marker&quot;: true
+      },
+      {
+        &quot;name&quot;: &quot;inicio&quot;,
+        &quot;has_marker&quot;: true
+      },
+      {
+        &quot;name&quot;: &quot;soporte-sesion-6&quot;,
+        &quot;has_marker&quot;: true
+      }
+    ]
+  },
+  &quot;langfuse_masking&quot;: {
+    &quot;email_absent&quot;: true,
+    &quot;marker_present&quot;: true,
+    &quot;observations&quot;: [
+      {
+        &quot;name&quot;: &quot;terminar&quot;,
+        &quot;has_marker&quot;: true
+      },
+      {
+        &quot;name&quot;: &quot;RunnableCallable&quot;,
+        &quot;has_marker&quot;: true
+      },
+      {
+        &quot;name&quot;: &quot;ChatOllama&quot;,
+        &quot;has_marker&quot;: true
+      },
+      {
+        &quot;name&quot;: &quot;chatbot&quot;,
+        &quot;has_marker&quot;: true
+      },
+      {
+        &quot;name&quot;: &quot;ChatOllama&quot;,
+        &quot;has_marker&quot;: true
+      },
+      {
+        &quot;name&quot;: &quot;inicio&quot;,
+        &quot;has_marker&quot;: true
+      },
+      {
+        &quot;name&quot;: &quot;soporte-sesion-6&quot;,
+        &quot;has_marker&quot;: true
+      }
+    ]
+  }
+}</pre>
+<p><a href="resultados/cierre-remoto/privacidad-langsmith.json">Exportación completa de langsmith</a></p>
+<p><a href="resultados/cierre-remoto/privacidad-langfuse.json">Exportación completa de langfuse</a></p>
+</article>
+<h2>Capturas reales de las plataformas</h2><p>Capturas facilitadas por el alumno de las primeras pruebas de conexión, distintas de los incidentes posteriores.</p><img alt="Langfuse: traza completa" src="evidencias/capturas/langfuse-traza-normal.png"><img alt="LangSmith: traza completa" src="evidencias/capturas/langsmith-traza-normal.png"></body></html>

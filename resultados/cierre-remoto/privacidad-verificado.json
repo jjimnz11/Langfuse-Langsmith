@@ -1,0 +1,76 @@
+{
+  "scenario": "privacidad",
+  "langsmith_steps": 7,
+  "langfuse_steps": 7,
+  "model_calls": 2,
+  "langsmith_run_id": "4e0c7e94-62a8-404d-8867-309ef07021c6",
+  "langfuse_trace_id": "33fa4b747f8a2a233fd8cbf770f36654",
+  "langsmith_masking": {
+    "email_absent": true,
+    "marker_present": true,
+    "observations": [
+      {
+        "name": "terminar",
+        "has_marker": true
+      },
+      {
+        "name": "RunnableCallable",
+        "has_marker": true
+      },
+      {
+        "name": "ChatOllama",
+        "has_marker": true
+      },
+      {
+        "name": "chatbot",
+        "has_marker": true
+      },
+      {
+        "name": "ChatOllama",
+        "has_marker": true
+      },
+      {
+        "name": "inicio",
+        "has_marker": true
+      },
+      {
+        "name": "soporte-sesion-6",
+        "has_marker": true
+      }
+    ]
+  },
+  "langfuse_masking": {
+    "email_absent": true,
+    "marker_present": true,
+    "observations": [
+      {
+        "name": "terminar",
+        "has_marker": true
+      },
+      {
+        "name": "RunnableCallable",
+        "has_marker": true
+      },
+      {
+        "name": "ChatOllama",
+        "has_marker": true
+      },
+      {
+        "name": "chatbot",
+        "has_marker": true
+      },
+      {
+        "name": "ChatOllama",
+        "has_marker": true
+      },
+      {
+        "name": "inicio",
+        "has_marker": true
+      },
+      {
+        "name": "soporte-sesion-6",
+        "has_marker": true
+      }
+    ]
+  }
+}

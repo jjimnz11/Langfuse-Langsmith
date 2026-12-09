@@ -1,0 +1,17 @@
+# Configuración privada: conservar solo la plantilla
+.env
+.env.*
+!.env.example
+
+# Entornos y archivos generados
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.sqlite*
+.DS_Store
+
+# Publicar solo los lotes de resultados de la entrega
+resultados/*
+!resultados/comparar-9fb0d7f83e/
+!resultados/cierre-remoto/

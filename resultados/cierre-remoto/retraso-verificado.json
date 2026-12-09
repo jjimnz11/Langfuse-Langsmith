@@ -1,0 +1,18 @@
+{
+  "scenario": "retraso",
+  "langsmith_steps": 14,
+  "langfuse_steps": 14,
+  "model_calls": 4,
+  "langsmith_run_id": "5dbb6388-2ea1-4689-802a-82422daefee6",
+  "langfuse_trace_id": "7ea6060dc01eb8660d0f72e86d5ad82d",
+  "tool_node": "tools > consultar_ticket",
+  "local_tool_steps": [
+    {
+      "run_id": "01a257d8-e98f-718d-b400-aad9001f1d0c",
+      "kind": "tool",
+      "name": "consultar_ticket",
+      "duration_s": 2.0095,
+      "error": null
+    }
+  ]
+}

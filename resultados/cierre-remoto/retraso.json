@@ -1,0 +1,136 @@
+{
+  "timestamp": "2026-12-08T22:49:30.921811+00:00",
+  "query_id": "5dbb6388-2ea1-4689-802a-82422daefee6",
+  "thread_id": "cierre-s6-retraso-224914",
+  "question": "Consulta el ticket T-100",
+  "answer": "El asunto del ticket T-100 es que el usuario no puede entrar en su cuenta. El estado actual del ticket es \"en revisión\" y se ha relacionado con el artículo A-10. ¿En qué puedo ayudarte?",
+  "model": "llama3.1",
+  "temperature": 0,
+  "scenario": "retraso",
+  "prompt_version": "v2",
+  "prompt_source": "remote",
+  "prompt_sha256": "7c17a3c456b8c754db91ed1c475a76ef4024af1a54afbfbc8d77abd4051db63b",
+  "langsmith_commit": "53885e8f11d4afe829912db9fc2c7e354f60d431e6254c5b213b769d4e1ac6fa",
+  "langfuse_version": 2,
+  "duration_s": 15.7643,
+  "tool_count": 1,
+  "errors": [],
+  "route": [
+    "START",
+    "inicio",
+    "chatbot",
+    "tools",
+    "chatbot",
+    "END"
+  ],
+  "model_calls": 4,
+  "input_tokens": 1294,
+  "output_tokens": 127,
+  "total_tokens": 1421,
+  "steps": [
+    {
+      "run_id": "01a257d8-ca21-75f9-aa70-b02a821d47a8",
+      "kind": "model",
+      "name": "ChatOllama",
+      "duration_s": 4.8308,
+      "error": null
+    },
+    {
+      "run_id": "01a257d8-ca20-717b-989d-9aa21265f94d",
+      "kind": "node",
+      "name": "inicio",
+      "duration_s": 4.8337,
+      "error": null
+    },
+    {
+      "run_id": "01a257d8-dd0a-74d6-8980-43428ffa179d",
+      "kind": "model",
+      "name": "ChatOllama",
+      "duration_s": 3.1971,
+      "error": null
+    },
+    {
+      "run_id": "01a257d8-e989-7132-97b4-a287fa7d6901",
+      "kind": "node",
+      "name": "RunnableCallable",
+      "duration_s": 0.0006,
+      "error": null
+    },
+    {
+      "run_id": "01a257d8-dd08-7241-8ce3-a03fd45a64c4",
+      "kind": "node",
+      "name": "chatbot",
+      "duration_s": 3.2027,
+      "error": null
+    },
+    {
+      "run_id": "01a257d8-e98f-718d-b400-aad9001f1d0c",
+      "kind": "tool",
+      "name": "consultar_ticket",
+      "duration_s": 2.0095,
+      "error": null
+    },
+    {
+      "run_id": "01a257d8-f16a-76b8-986e-693d72c1adc3",
+      "kind": "node",
+      "name": "RunnableCallable",
+      "duration_s": 0.0006,
+      "error": null
+    },
+    {
+      "run_id": "01a257d8-e98d-7346-bc13-15e3da2a33ce",
+      "kind": "node",
+      "name": "tools",
+      "duration_s": 2.0148,
+      "error": null
+    },
+    {
+      "run_id": "01a257d8-f170-72c4-8820-295c74a26c85",
+      "kind": "model",
+      "name": "ChatOllama",
+      "duration_s": 2.7815,
+      "error": null
+    },
+    {
+      "run_id": "01a257d8-fc50-74e2-bffb-e424a7457c09",
+      "kind": "model",
+      "name": "ChatOllama",
+      "duration_s": 2.875,
+      "error": null
+    },
+    {
+      "run_id": "01a257d9-078d-754f-a619-24adc1fb4bbe",
+      "kind": "node",
+      "name": "RunnableCallable",
+      "duration_s": 0.0007,
+      "error": null
+    },
+    {
+      "run_id": "01a257d8-f16e-74f4-926c-2dcb5fbd2bae",
+      "kind": "node",
+      "name": "chatbot",
+      "duration_s": 5.6655,
+      "error": null
+    },
+    {
+      "run_id": "01a257d9-0792-7585-b741-d2ceb95b67f7",
+      "kind": "node",
+      "name": "terminar",
+      "duration_s": 0.0007,
+      "error": null
+    },
+    {
+      "run_id": "5dbb6388-2ea1-4689-802a-82422daefee6",
+      "kind": "node",
+      "name": "soporte-sesion-6",
+      "duration_s": 15.7407,
+      "error": null
+    }
+  ],
+  "quality": null,
+  "quality_reason": "",
+  "cost_usd": null,
+  "cost_method": "unavailable_local_model",
+  "langsmith_run_id": "5dbb6388-2ea1-4689-802a-82422daefee6",
+  "langfuse_trace_id": "7ea6060dc01eb8660d0f72e86d5ad82d"
+}

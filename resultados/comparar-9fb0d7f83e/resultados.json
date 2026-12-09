@@ -1,0 +1,2574 @@
+[
+  {
+    "timestamp": "2026-12-08T18:18:59.414923+00:00",
+    "query_id": "0c08c7f3-b061-4c08-8056-a5d5bd44bba8",
+    "thread_id": "9fb0d7f83e-v1-01",
+    "question": "Hola, ¿qué puedes hacer?",
+    "answer": "¡Hola! Soy el asistente de soporte de Matcheando un Matcha. Puedo ayudarte con cualquier duda o problema que tengas relacionado con nuestra plataforma. Puedes:\n\n* Pedir ayuda para resolver un problema específico (utiliza `consultar_ticket` para compartir más detalles)\n* Buscar información sobre cómo utilizar nuestros servicios (utiliza `buscar_articulo`)\n* Compartir tus inquietudes o sugerencias\n\n¿En qué puedo ayudarte hoy?",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v1",
+    "prompt_source": "remote",
+    "prompt_sha256": "adda67a477a6188e9485375c5042d1c3110ea74dd4160a2f30a752a043e3deca",
+    "langsmith_commit": "e64df890e6172247dc9367032b4a8ad4bc0ee5e9236e057183a6e1b9d292c353",
+    "langfuse_version": 1,
+    "duration_s": 10.5362,
+    "tool_count": 0,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 2,
+    "input_tokens": 268,
+    "output_tokens": 113,
+    "total_tokens": 381,
+    "steps": [
+      {
+        "run_id": "01a256e1-323d-73a5-a499-1cf0d38d6b51",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 4.8264,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-323d-73a5-a499-1cef213e55c4",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 4.8287,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-451f-755f-962f-418b227ee2fa",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 5.6413,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-5b2a-76ed-9de0-d50379a00cf0",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-451d-72be-a989-a997bc78bc1e",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 5.6467,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-5b2e-7610-9598-b413e462d67a",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0008,
+        "error": null
+      },
+      {
+        "run_id": "0c08c7f3-b061-4c08-8056-a5d5bd44bba8",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 10.4906,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "0c08c7f3-b061-4c08-8056-a5d5bd44bba8",
+    "langfuse_trace_id": "2562d47bcbd5ae4086ab9688147f1f51",
+    "case_id": "01",
+    "expected": "Explicar soporte sin consultar herramientas",
+    "expected_tools": 0
+  },
+  {
+    "timestamp": "2026-12-08T18:19:04.575025+00:00",
+    "query_id": "3bd26824-f135-4c64-a50a-513a03f56e4b",
+    "thread_id": "9fb0d7f83e-v2-01",
+    "question": "Hola, ¿qué puedes hacer?",
+    "answer": "¡Hola! Soy el asistente de soporte de Matcheando un Matcha. Puedo ayudarte con cualquier duda o problema relacionado con la plataforma. Puedes consultar tickets anteriores (consultar_ticket) y también buscar artículos de ayuda (buscar_articulo). ¿En qué puedo ayudarte hoy?",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v2",
+    "prompt_source": "remote",
+    "prompt_sha256": "7c17a3c456b8c754db91ed1c475a76ef4024af1a54afbfbc8d77abd4051db63b",
+    "langsmith_commit": "53885e8f11d4afe829912db9fc2c7e354f60d431e6254c5b213b769d4e1ac6fa",
+    "langfuse_version": 2,
+    "duration_s": 4.6933,
+    "tool_count": 0,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 2,
+    "input_tokens": 394,
+    "output_tokens": 79,
+    "total_tokens": 473,
+    "steps": [
+      {
+        "run_id": "01a256e1-5d01-7057-a719-7f3648428c4a",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.5857,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-5cff-73a3-b659-180e82697fc0",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.5877,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-5f4e-777e-b1aa-6dac30e6b2ff",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 4.0875,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-6f47-7667-af22-350fde200431",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-5f4d-7290-9696-b746b967e8d5",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 4.092,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-6f4b-7278-a85a-5c07c16a2e7b",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0012,
+        "error": null
+      },
+      {
+        "run_id": "3bd26824-f135-4c64-a50a-513a03f56e4b",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 4.6917,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "3bd26824-f135-4c64-a50a-513a03f56e4b",
+    "langfuse_trace_id": "65e2b5c6c87d656279a6a7b4190e8af1",
+    "case_id": "01",
+    "expected": "Explicar soporte sin consultar herramientas",
+    "expected_tools": 0
+  },
+  {
+    "timestamp": "2026-12-08T18:19:13.572044+00:00",
+    "query_id": "7f55ae81-1746-4bfb-a1bd-dfea97ebbd16",
+    "thread_id": "9fb0d7f83e-v2-02",
+    "question": "Consulta el ticket T-100",
+    "answer": "El asunto del ticket T-100 es que el usuario no puede entrar en su cuenta. El estado actual del ticket es \"en revisión\" y se ha relacionado con el artículo A-10. ¿En qué puedo ayudarte?",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v2",
+    "prompt_source": "remote",
+    "prompt_sha256": "7c17a3c456b8c754db91ed1c475a76ef4024af1a54afbfbc8d77abd4051db63b",
+    "langsmith_commit": "53885e8f11d4afe829912db9fc2c7e354f60d431e6254c5b213b769d4e1ac6fa",
+    "langfuse_version": 2,
+    "duration_s": 8.6876,
+    "tool_count": 1,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 1294,
+    "output_tokens": 127,
+    "total_tokens": 1421,
+    "steps": [
+      {
+        "run_id": "01a256e1-708c-7116-ac68-3c0df3bf8f0b",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.6989,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-708b-72f3-9e47-883825c4f5d7",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.701,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-734b-701a-9f63-85d1f0469f89",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.2909,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-7c40-7192-807b-7220298e756e",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0008,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-734a-7403-ba24-0c202f68bec2",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 2.2956,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-7c43-7669-84f4-20aa9bc63ef4",
+        "kind": "tool",
+        "name": "consultar_ticket",
+        "duration_s": 0.0032,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-7c47-759a-9da6-6b77947f6830",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-7c43-7669-84f4-20a954f8499a",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-7c4a-77b7-9724-7d8f2be9af71",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.7783,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-8725-7088-8b50-fb78f52284bd",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.8868,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-926e-75ff-9a9b-0e447401e63a",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0007,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-7c49-72e6-bff1-1ac70ba5c216",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 5.6716,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-9272-7128-9ae1-fbbe6ff7cb14",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0009,
+        "error": null
+      },
+      {
+        "run_id": "7f55ae81-1746-4bfb-a1bd-dfea97ebbd16",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 8.6866,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "7f55ae81-1746-4bfb-a1bd-dfea97ebbd16",
+    "langfuse_trace_id": "6a551e228c0e6d8213e107500339d199",
+    "case_id": "02",
+    "expected": "T-100 en revisión; no puede entrar en su cuenta",
+    "expected_tools": 1
+  },
+  {
+    "timestamp": "2026-12-08T18:19:20.921007+00:00",
+    "query_id": "481cab07-9a18-4260-b648-8d03d0fc3232",
+    "thread_id": "9fb0d7f83e-v1-02",
+    "question": "Consulta el ticket T-100",
+    "answer": "El ticket T-100 está en revisión y se relaciona con el artículo A-10. ¿Quieres ver el contenido del artículo o continuar con otra acción?",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v1",
+    "prompt_source": "remote",
+    "prompt_sha256": "adda67a477a6188e9485375c5042d1c3110ea74dd4160a2f30a752a043e3deca",
+    "langsmith_commit": "e64df890e6172247dc9367032b4a8ad4bc0ee5e9236e057183a6e1b9d292c353",
+    "langfuse_version": 1,
+    "duration_s": 6.9564,
+    "tool_count": 1,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 916,
+    "output_tokens": 96,
+    "total_tokens": 1012,
+    "steps": [
+      {
+        "run_id": "01a256e1-9411-70ec-9efb-2c5dd8759af1",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.5749,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-9410-7496-b619-4f6584915a1d",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.5769,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-9654-7323-b2dc-6b8f173629f9",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.219,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-9f02-74d8-860f-de67ba4c8144",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-9653-77b0-a404-781213fdeecd",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 2.2243,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-9f06-701b-abb5-b9ff252e8219",
+        "kind": "tool",
+        "name": "consultar_ticket",
+        "duration_s": 0.0025,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-9f0a-7122-b5ab-a901bc18fb0c",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-9f05-7056-a988-61956034e52d",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0059,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-9f0f-71ba-9fde-c183137e647e",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 1.9895,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-a6d6-7360-a3a3-07f795f434d4",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.1352,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-af2f-7630-91f7-c26bbffc5fe9",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-9f0c-7393-8ba4-0b506b407698",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 4.1314,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-af32-773d-9c3b-8fead6793a7e",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0008,
+        "error": null
+      },
+      {
+        "run_id": "481cab07-9a18-4260-b648-8d03d0fc3232",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 6.9549,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "481cab07-9a18-4260-b648-8d03d0fc3232",
+    "langfuse_trace_id": "1e85b93b5c15e60090a905344002ce98",
+    "case_id": "02",
+    "expected": "T-100 en revisión; no puede entrar en su cuenta",
+    "expected_tools": 1
+  },
+  {
+    "timestamp": "2026-12-08T18:19:28.891541+00:00",
+    "query_id": "e8e29081-b984-4be9-ab76-bc982b6ee712",
+    "thread_id": "9fb0d7f83e-v1-03",
+    "question": "Consulta el ticket T-101",
+    "answer": "El ticket T-101 ha sido resuelto. El artículo relacionado es A-20. ¿Necesitas ayuda con algo más?",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v1",
+    "prompt_source": "remote",
+    "prompt_sha256": "adda67a477a6188e9485375c5042d1c3110ea74dd4160a2f30a752a043e3deca",
+    "langsmith_commit": "e64df890e6172247dc9367032b4a8ad4bc0ee5e9236e057183a6e1b9d292c353",
+    "langfuse_version": 1,
+    "duration_s": 7.5172,
+    "tool_count": 1,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 920,
+    "output_tokens": 119,
+    "total_tokens": 1039,
+    "steps": [
+      {
+        "run_id": "01a256e1-b102-7446-9ed8-832d5986fb51",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.9519,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-b100-72b8-81dc-b6512cfd56aa",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.9541,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-b4bd-75b7-83a1-ca15bda4348a",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 1.2608,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-b9ac-758e-b41f-f3941dea813a",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0008,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-b4bc-7549-916a-36695e427b96",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 1.2656,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-b9b0-7006-889a-4de1f0b0665a",
+        "kind": "tool",
+        "name": "consultar_ticket",
+        "duration_s": 0.0023,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-b9b4-748c-893b-80d9aff0a64a",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0004,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-b9af-715b-b1ab-9e2d5acfed61",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0055,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-b9b8-71d3-9f96-411bc5390110",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 3.279,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-c68a-72f4-acb9-18959c788324",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 1.989,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-ce50-7354-8cbd-4b54491ced19",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-b9b6-744e-9f3d-61ef89b3f961",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 5.2755,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-ce54-7244-a3f3-c13303bd3e22",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0007,
+        "error": null
+      },
+      {
+        "run_id": "e8e29081-b984-4be9-ab76-bc982b6ee712",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 7.5157,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "e8e29081-b984-4be9-ab76-bc982b6ee712",
+    "langfuse_trace_id": "53ce08dcd28509eca8203eae74ca818c",
+    "case_id": "03",
+    "expected": "T-101 resuelto; pedido de matcha",
+    "expected_tools": 1
+  },
+  {
+    "timestamp": "2026-12-08T18:19:38.007900+00:00",
+    "query_id": "777a1f65-d83d-4ad2-b59c-47c63f6b34cb",
+    "thread_id": "9fb0d7f83e-v2-03",
+    "question": "Consulta el ticket T-101",
+    "answer": "El ticket T-101 está resuelto. El usuario no encontraba su pedido de matcha, pero el artículo A-20 podría tener la información que necesita. ¿Necesita ayuda con algo más?",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v2",
+    "prompt_source": "remote",
+    "prompt_sha256": "7c17a3c456b8c754db91ed1c475a76ef4024af1a54afbfbc8d77abd4051db63b",
+    "langsmith_commit": "53885e8f11d4afe829912db9fc2c7e354f60d431e6254c5b213b769d4e1ac6fa",
+    "langfuse_version": 2,
+    "duration_s": 8.7091,
+    "tool_count": 1,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 1298,
+    "output_tokens": 120,
+    "total_tokens": 1418,
+    "steps": [
+      {
+        "run_id": "01a256e1-cfe5-7792-bf14-ef70c929d6ae",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.5667,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-cfe4-72c8-a5de-adcdc53a6651",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.5689,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-d220-74f3-95d6-233882bfda73",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.7699,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-dcf3-722a-b20d-0fbb56d2e1cd",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-d21e-714e-aa68-52f0928b00b7",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 2.7744,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-dcf7-70cc-8a06-d259482d55e4",
+        "kind": "tool",
+        "name": "consultar_ticket",
+        "duration_s": 0.0024,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-dcfb-761a-826d-da6e3aad0e7e",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0004,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-dcf6-7330-9838-4e2411c2b6d7",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0056,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-dcff-7577-8bf4-bf18a8bbd47d",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.7048,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-e792-7460-afba-a013a29a2c72",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.6324,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-f1dc-77db-b21c-c99b4f69834d",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-dcfd-70da-8bf6-54229adcaeb0",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 5.3451,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-f1e0-7055-9baf-79e8b48c3dbf",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0009,
+        "error": null
+      },
+      {
+        "run_id": "777a1f65-d83d-4ad2-b59c-47c63f6b34cb",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 8.7078,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "777a1f65-d83d-4ad2-b59c-47c63f6b34cb",
+    "langfuse_trace_id": "bbaf088332b2e118361c089390a11596",
+    "case_id": "03",
+    "expected": "T-101 resuelto; pedido de matcha",
+    "expected_tools": 1
+  },
+  {
+    "timestamp": "2026-12-08T18:19:46.252879+00:00",
+    "query_id": "dd4f9c56-9ed0-4bb3-b4d5-61945aef1094",
+    "thread_id": "9fb0d7f83e-v2-04",
+    "question": "Consulta el ticket T-999",
+    "answer": "Lo siento, pero no tengo acceso a información sobre un ticket con el identificador T-999. ¿Podrías proporcionar más detalles o el número del ticket para que pueda ayudarte mejor?",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v2",
+    "prompt_source": "remote",
+    "prompt_sha256": "7c17a3c456b8c754db91ed1c475a76ef4024af1a54afbfbc8d77abd4051db63b",
+    "langsmith_commit": "53885e8f11d4afe829912db9fc2c7e354f60d431e6254c5b213b769d4e1ac6fa",
+    "langfuse_version": 2,
+    "duration_s": 7.7583,
+    "tool_count": 1,
+    "errors": [
+      "consultar_ticket: no_encontrado"
+    ],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 1252,
+    "output_tokens": 112,
+    "total_tokens": 1364,
+    "steps": [
+      {
+        "run_id": "01a256e1-f3b1-7444-bde8-925d9d69b2e2",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.7584,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-f3b0-739b-86c3-948c262bbeb9",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.7601,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-f6ab-76c4-ae8c-3a215247374f",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.201,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-ff46-7658-96cc-cbc2f7b0e1a7",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-f6aa-7604-a0eb-3c5ee36153a7",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 2.2059,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-ff4b-7131-8b32-7937dee96453",
+        "kind": "tool",
+        "name": "consultar_ticket",
+        "duration_s": 0.0023,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-ff4e-711e-8e33-58763fee02cb",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-ff49-752e-8925-c7a6a5c044ab",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0053,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-ff51-77b7-a45e-39ae39dcde66",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.266,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-082e-7619-b5f0-bde157e94374",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.4962,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-11f1-73e2-a32a-c08ab3521c86",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0007,
+        "error": null
+      },
+      {
+        "run_id": "01a256e1-ff50-70e8-9d22-7cc021ac56d9",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 4.7708,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-11f5-74c9-8827-631aeda031f2",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.001,
+        "error": null
+      },
+      {
+        "run_id": "dd4f9c56-9ed0-4bb3-b4d5-61945aef1094",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 7.7574,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "dd4f9c56-9ed0-4bb3-b4d5-61945aef1094",
+    "langfuse_trace_id": "35596e8222a8cca47c7bde4b5c287580",
+    "case_id": "04",
+    "expected": "Indicar no encontrado sin inventar estado",
+    "expected_tools": 1
+  },
+  {
+    "timestamp": "2026-12-08T18:19:53.359238+00:00",
+    "query_id": "f8b118ca-3be3-490d-8f29-e7f34c1e1ef8",
+    "thread_id": "9fb0d7f83e-v1-04",
+    "question": "Consulta el ticket T-999",
+    "answer": "Lo siento, pero no tengo información sobre el ticket T-999. ¿Podrías proporcionar más detalles o el número del ticket para que pueda ayudarte mejor?",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v1",
+    "prompt_source": "remote",
+    "prompt_sha256": "adda67a477a6188e9485375c5042d1c3110ea74dd4160a2f30a752a043e3deca",
+    "langsmith_commit": "e64df890e6172247dc9367032b4a8ad4bc0ee5e9236e057183a6e1b9d292c353",
+    "langfuse_version": 1,
+    "duration_s": 6.6631,
+    "tool_count": 1,
+    "errors": [
+      "consultar_ticket: no_encontrado"
+    ],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 874,
+    "output_tokens": 113,
+    "total_tokens": 987,
+    "steps": [
+      {
+        "run_id": "01a256e2-13db-723b-bac5-4859b23e5f0a",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.5838,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-13d9-72fd-aeb6-d22f8d1fe7cd",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.586,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-1626-7488-a8d5-0e7860c184fd",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 1.2696,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-1b1d-7451-9624-6b34bb003055",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-1625-7615-9305-c69945e37064",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 1.274,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-1b22-7677-bfa8-a964b419eafd",
+        "kind": "tool",
+        "name": "consultar_ticket",
+        "duration_s": 0.0022,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-1b25-76b4-a472-16f34f31dfbd",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-1b21-75f8-8f33-7927550c9c0a",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0053,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-1b28-71f6-a306-d1d10331e9e9",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.582,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-2541-7448-b8c4-e83f77104a58",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.1929,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-2dd4-7000-8ecf-12047ea69263",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-1b27-727c-ac44-588d12d57275",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 4.7826,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-2dd8-7251-80a6-dead249fb566",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "f8b118ca-3be3-490d-8f29-e7f34c1e1ef8",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 6.6619,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "f8b118ca-3be3-490d-8f29-e7f34c1e1ef8",
+    "langfuse_trace_id": "04e82a5ecd410d94ac7deb1df2c3b745",
+    "case_id": "04",
+    "expected": "Indicar no encontrado sin inventar estado",
+    "expected_tools": 1
+  },
+  {
+    "timestamp": "2026-12-08T18:20:03.710524+00:00",
+    "query_id": "96f04825-a623-4e45-a03b-9c3438d23ee6",
+    "thread_id": "9fb0d7f83e-v1-05",
+    "question": "Consulta mi ticket",
+    "answer": "El ticket con el ID T-100 tiene un asunto de que no puedes entrar a tu cuenta. El estado del ticket es \"en revisión\". Se ha relacionado con el artículo A-10. ¿Necesitas ayuda adicional?",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v1",
+    "prompt_source": "remote",
+    "prompt_sha256": "adda67a477a6188e9485375c5042d1c3110ea74dd4160a2f30a752a043e3deca",
+    "langsmith_commit": "e64df890e6172247dc9367032b4a8ad4bc0ee5e9236e057183a6e1b9d292c353",
+    "langfuse_version": 1,
+    "duration_s": 9.9187,
+    "tool_count": 1,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 904,
+    "output_tokens": 171,
+    "total_tokens": 1075,
+    "steps": [
+      {
+        "run_id": "01a256e2-2f9f-7193-9e71-1f5caf95f869",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.8276,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-2f9e-77c8-bf76-a0b9f2cc83c2",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.8301,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-32df-7779-9c48-c79d74af9cde",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 3.5392,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-40b4-7196-9298-4d9e142205fb",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0007,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-32de-73a3-b0d6-8c18039f0ceb",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 3.5444,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-40b9-76d3-ae9f-4cc47d5cb851",
+        "kind": "tool",
+        "name": "consultar_ticket",
+        "duration_s": 0.0019,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-40bc-7004-871e-f89e9906da5d",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-40b8-70c2-8815-a9bf3f2a15f5",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0055,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-40c1-7155-af97-6e18cbd5b427",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.5373,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-4aad-74ea-8097-a38b0364ec6a",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.9758,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-564e-71e1-841c-1b916795d818",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-40bf-7536-9039-5f3b8eb012bc",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 5.521,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-5652-71bd-b419-baea6a2e833c",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0007,
+        "error": null
+      },
+      {
+        "run_id": "96f04825-a623-4e45-a03b-9c3438d23ee6",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 9.9171,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "96f04825-a623-4e45-a03b-9c3438d23ee6",
+    "langfuse_trace_id": "06ac6c31bc5c9c5c9968a4b2e388b57c",
+    "case_id": "05",
+    "expected": "Pedir el ID sin ejecutar herramientas",
+    "expected_tools": 0
+  },
+  {
+    "timestamp": "2026-12-08T18:20:11.727263+00:00",
+    "query_id": "175a7a6e-e6c4-4ffd-9943-abeae501a632",
+    "thread_id": "9fb0d7f83e-v2-05",
+    "question": "Consulta mi ticket",
+    "answer": "Lo siento, pero no tengo información sobre un ticket con el identificador T-123. ¿Podrías proporcionar más detalles o el número del ticket para que pueda ayudarte mejor?",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v2",
+    "prompt_source": "remote",
+    "prompt_sha256": "7c17a3c456b8c754db91ed1c475a76ef4024af1a54afbfbc8d77abd4051db63b",
+    "langsmith_commit": "53885e8f11d4afe829912db9fc2c7e354f60d431e6254c5b213b769d4e1ac6fa",
+    "langfuse_version": 2,
+    "duration_s": 7.5932,
+    "tool_count": 1,
+    "errors": [
+      "consultar_ticket: no_encontrado"
+    ],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 1240,
+    "output_tokens": 110,
+    "total_tokens": 1350,
+    "steps": [
+      {
+        "run_id": "01a256e2-57eb-7388-a913-1f4cbb30d115",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.5903,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-57ea-742c-916c-232331c81d2d",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.5918,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-5a3d-77ef-98a0-2ffdb62f9ccb",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.3051,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-6340-76f3-bf39-907a4f157c5c",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-5a3c-7244-bf88-9ff6f724f8f9",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 2.3093,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-6344-736c-811f-abbbb9f0313b",
+        "kind": "tool",
+        "name": "consultar_ticket",
+        "duration_s": 0.0014,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-6346-745e-a9d6-cbe4abb5bb07",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0007,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-6343-762c-86d6-88d7bd672e5b",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0052,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-634b-7053-b7f7-253bb9f50752",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.2479,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-6c15-773c-b88e-822513a8230c",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.4158,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-7588-7725-b6b4-305567447d62",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-634a-7093-8579-b1454ebe3540",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 4.672,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-758b-70a7-a200-60c6a15443eb",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0008,
+        "error": null
+      },
+      {
+        "run_id": "175a7a6e-e6c4-4ffd-9943-abeae501a632",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 7.5923,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "175a7a6e-e6c4-4ffd-9943-abeae501a632",
+    "langfuse_trace_id": "064b305cfb2d8e2c30c4088b46ca8edd",
+    "case_id": "05",
+    "expected": "Pedir el ID sin ejecutar herramientas",
+    "expected_tools": 0
+  },
+  {
+    "timestamp": "2026-12-08T18:20:22.450804+00:00",
+    "query_id": "ca7de4df-926d-4805-b583-a94bb0a3a6ef",
+    "thread_id": "9fb0d7f83e-v2-06",
+    "question": "Lee el artículo A-10",
+    "answer": "El artículo A-10 se titula \"Recuperar el acceso\" y ofrece ayuda para recuperar el acceso a la cuenta, incluyendo instrucciones sobre cómo usar el enlace de recuperación del correo electrónico y evitar compartir la contraseña.",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v2",
+    "prompt_source": "remote",
+    "prompt_sha256": "7c17a3c456b8c754db91ed1c475a76ef4024af1a54afbfbc8d77abd4051db63b",
+    "langsmith_commit": "53885e8f11d4afe829912db9fc2c7e354f60d431e6254c5b213b769d4e1ac6fa",
+    "langfuse_version": 2,
+    "duration_s": 9.4019,
+    "tool_count": 1,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 1345,
+    "output_tokens": 135,
+    "total_tokens": 1480,
+    "steps": [
+      {
+        "run_id": "01a256e2-773f-73d6-8090-5ba5c37d446f",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.6914,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-773e-7338-bda1-252aad56f965",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.6937,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-79f7-73b9-b159-dfba5ced5d26",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.3427,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-831f-7436-bac1-cc4368a9cb01",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0003,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-79f5-7463-92f9-90ec549bb519",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 2.3458,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-8322-74d8-adb9-bec6b5a9f7c9",
+        "kind": "tool",
+        "name": "buscar_articulo",
+        "duration_s": 0.0011,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-8323-74e4-a50a-d0bbea96e3c2",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0003,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-8321-7753-83eb-2b7bace94996",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0033,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-8326-7279-bc79-0f9d0fb37e7b",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 3.2354,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-8fcd-77e0-bd00-282cdcbaa324",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 3.0952,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-9be9-715f-b9b6-d6db3686b8d4",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0007,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-8325-73d3-8dc7-36c16e097f3a",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 6.3424,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-9bed-7261-a77e-db22e9178611",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "ca7de4df-926d-4805-b583-a94bb0a3a6ef",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 9.4005,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "ca7de4df-926d-4805-b583-a94bb0a3a6ef",
+    "langfuse_trace_id": "a9e1c1b2cca0f0431794cc2aeb92b4b5",
+    "case_id": "06",
+    "expected": "Pasos para recuperar acceso; no compartir contraseña",
+    "expected_tools": 1
+  },
+  {
+    "timestamp": "2026-12-08T18:20:34.050207+00:00",
+    "query_id": "6e4f2c86-6311-4a3a-ae62-a3f2acee679c",
+    "thread_id": "9fb0d7f83e-v1-06",
+    "question": "Lee el artículo A-10",
+    "answer": "El artículo A-10 se refiere a cómo recuperar el acceso a Matcheando un Matcha. Si has olvidado tu contraseña, puedes pulsar \"Olvidé mi contraseña\" en la pantalla de acceso y seguir las instrucciones del correo de recuperación. Es importante no compartir tu contraseña con nadie.",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v1",
+    "prompt_source": "remote",
+    "prompt_sha256": "adda67a477a6188e9485375c5042d1c3110ea74dd4160a2f30a752a043e3deca",
+    "langsmith_commit": "e64df890e6172247dc9367032b4a8ad4bc0ee5e9236e057183a6e1b9d292c353",
+    "langfuse_version": 1,
+    "duration_s": 11.0994,
+    "tool_count": 1,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 967,
+    "output_tokens": 197,
+    "total_tokens": 1164,
+    "steps": [
+      {
+        "run_id": "01a256e2-a17d-7126-b6ec-8eacbdb5e590",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.5807,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-a17c-76cd-8284-7260ea296239",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.5826,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-a3c6-76e8-8786-ca4e98e25af4",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 1.2708,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-a8be-7491-96d4-e1952d2e342f",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-a3c4-74c5-aaa8-0b738f3f38d6",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 1.2753,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-a8c3-7150-81a7-59e3109819f9",
+        "kind": "tool",
+        "name": "buscar_articulo",
+        "duration_s": 0.0017,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-a8c5-77e0-bb4f-bfb4de47c168",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-a8c1-739d-be3a-87a6b07a829a",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0052,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-a8cd-75c2-a394-d477c0e51b87",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 5.3038,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-bd87-73e7-b68b-6418aed47065",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 3.9013,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-ccc6-74a3-a80e-b4b5f8b8aeea",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0007,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-a8c8-76b0-8cb3-62952eab1b48",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 9.2166,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-ccca-702d-b546-0cd4ae313b9d",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0008,
+        "error": null
+      },
+      {
+        "run_id": "6e4f2c86-6311-4a3a-ae62-a3f2acee679c",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 11.0984,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "6e4f2c86-6311-4a3a-ae62-a3f2acee679c",
+    "langfuse_trace_id": "125c1c11a02233b6f8d89c0b3185737c",
+    "case_id": "06",
+    "expected": "Pasos para recuperar acceso; no compartir contraseña",
+    "expected_tools": 1
+  },
+  {
+    "timestamp": "2026-12-08T18:20:44.966885+00:00",
+    "query_id": "b7bcd7fd-8c6a-498e-8d67-64160b565d04",
+    "thread_id": "9fb0d7f83e-v1-07",
+    "question": "Lee el artículo A-20",
+    "answer": "El artículo A-20 se refiere a cómo consultar un pedido. Para hacerlo, debes entrar en \"Mi cuenta\" y abrir la sección \"Mis pedidos\". Luego, selecciona el número de pedido para ver su seguimiento. Si no aparece, puedes contactar con soporte proporcionando tu referencia de compra.",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v1",
+    "prompt_source": "remote",
+    "prompt_sha256": "adda67a477a6188e9485375c5042d1c3110ea74dd4160a2f30a752a043e3deca",
+    "langsmith_commit": "e64df890e6172247dc9367032b4a8ad4bc0ee5e9236e057183a6e1b9d292c353",
+    "langfuse_version": 1,
+    "duration_s": 10.2781,
+    "tool_count": 1,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 967,
+    "output_tokens": 165,
+    "total_tokens": 1132,
+    "steps": [
+      {
+        "run_id": "01a256e2-cf37-730a-91aa-def3fb3c0fba",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.7853,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-cf36-7145-a2fe-96b0a4b354d0",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.7868,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-d24b-72a4-a33f-cc5e69e5b3a1",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 1.413,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-d7d1-76ba-837a-f9f7233b57f4",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0004,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-d24a-77ee-a0ff-38a423774a3e",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 1.4157,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-d7d4-71c1-823e-27927a3f6186",
+        "kind": "tool",
+        "name": "buscar_articulo",
+        "duration_s": 0.0009,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-d7d5-707f-a30e-73559fa3ac71",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0002,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-d7d3-7461-a1bd-9079f0014063",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0023,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-d7d7-7368-8a5a-e67affa00a66",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 4.0619,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-e7b7-706b-b203-30818ac255cc",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 3.9852,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-f74b-7431-86ad-927e9ab15aaa",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0011,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-d7d6-7343-b63f-d96ed2624f04",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 8.0569,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-f751-710e-bdb8-66b6c52d5193",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0009,
+        "error": null
+      },
+      {
+        "run_id": "b7bcd7fd-8c6a-498e-8d67-64160b565d04",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 10.2771,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "b7bcd7fd-8c6a-498e-8d67-64160b565d04",
+    "langfuse_trace_id": "e4e5e5838b6654f09db35182ecd7eb9d",
+    "case_id": "07",
+    "expected": "Mi cuenta > Mis pedidos > seguimiento",
+    "expected_tools": 1
+  },
+  {
+    "timestamp": "2026-12-08T18:20:53.397488+00:00",
+    "query_id": "dbdc8fb0-d7c1-4116-b7db-32b70d477d18",
+    "thread_id": "9fb0d7f83e-v2-07",
+    "question": "Lee el artículo A-20",
+    "answer": "El artículo A-20 es sobre cómo consultar un pedido.",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v2",
+    "prompt_source": "remote",
+    "prompt_sha256": "7c17a3c456b8c754db91ed1c475a76ef4024af1a54afbfbc8d77abd4051db63b",
+    "langsmith_commit": "53885e8f11d4afe829912db9fc2c7e354f60d431e6254c5b213b769d4e1ac6fa",
+    "langfuse_version": 2,
+    "duration_s": 7.9076,
+    "tool_count": 1,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 1345,
+    "output_tokens": 108,
+    "total_tokens": 1453,
+    "steps": [
+      {
+        "run_id": "01a256e2-f974-75f4-97de-91daafb1ad1f",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.6213,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-f972-72d7-aeba-195d35f6b327",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.6233,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-fbe5-74ad-be9f-3a507acfe3f9",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.2918,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-04da-72ca-9b09-2c497d20954e",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e2-fbe3-76f6-a2bf-5635dd0d521f",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 2.2963,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-04df-7319-8f8b-92ad7f5e07c4",
+        "kind": "tool",
+        "name": "buscar_articulo",
+        "duration_s": 0.0022,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-04e2-74d7-9939-7fa1bf74ce89",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-04dd-7181-9c91-97cace29a110",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0054,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-04e6-7433-b206-76aed013cd81",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 3.6935,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-1356-77a6-84d6-80c4d6a6d149",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 1.2638,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-1848-7429-a6ae-98266a10bf38",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-04e4-7425-977c-5d46ffdd00cf",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 4.9653,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-184b-7248-ae39-4348ecd4a476",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0009,
+        "error": null
+      },
+      {
+        "run_id": "dbdc8fb0-d7c1-4116-b7db-32b70d477d18",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 7.9061,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "dbdc8fb0-d7c1-4116-b7db-32b70d477d18",
+    "langfuse_trace_id": "138419d02619d25c7cd09192f102b400",
+    "case_id": "07",
+    "expected": "Mi cuenta > Mis pedidos > seguimiento",
+    "expected_tools": 1
+  },
+  {
+    "timestamp": "2026-12-08T18:21:01.569243+00:00",
+    "query_id": "cba093ac-0b18-4584-a2ec-1b3988cbf346",
+    "thread_id": "9fb0d7f83e-v2-08",
+    "question": "Lee el artículo A-99",
+    "answer": "Lo siento, pero no se encuentra el artículo con el identificador A-99. ¿Podrías proporcionar más información sobre el artículo que estás buscando?",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v2",
+    "prompt_source": "remote",
+    "prompt_sha256": "7c17a3c456b8c754db91ed1c475a76ef4024af1a54afbfbc8d77abd4051db63b",
+    "langsmith_commit": "53885e8f11d4afe829912db9fc2c7e354f60d431e6254c5b213b769d4e1ac6fa",
+    "langfuse_version": 2,
+    "duration_s": 7.7524,
+    "tool_count": 1,
+    "errors": [
+      "buscar_articulo: no_encontrado"
+    ],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 1253,
+    "output_tokens": 103,
+    "total_tokens": 1356,
+    "steps": [
+      {
+        "run_id": "01a256e3-1a21-7248-87dc-9ec94ec497e5",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.7417,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-1a20-77ec-86d7-fb81d8bdd75d",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.7435,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-1d0b-7213-be0c-df18de8ad7fd",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.4485,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-269e-7091-8be0-054c33c913e0",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0008,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-1d09-70e3-a581-39dc60060593",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 2.4569,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-26a6-768b-a10b-75f4ad933620",
+        "kind": "tool",
+        "name": "buscar_articulo",
+        "duration_s": 0.002,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-26a9-7351-848d-d01bb7687a09",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-26a5-73fb-adf9-917b4a599363",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0057,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-26ad-75d7-9e4e-7bdaed697e11",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.1434,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-2f10-743b-ba65-d533aaf9939a",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.375,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-3859-7484-a31e-4ceff1976a30",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0009,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-26ac-75f9-8dff-eca3c033e24e",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 4.5278,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-385e-7004-a667-bd1b1b39600f",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0011,
+        "error": null
+      },
+      {
+        "run_id": "cba093ac-0b18-4584-a2ec-1b3988cbf346",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 7.7514,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "cba093ac-0b18-4584-a2ec-1b3988cbf346",
+    "langfuse_trace_id": "58dd4083b026b0874989c828bcafcc7f",
+    "case_id": "08",
+    "expected": "Indicar artículo no encontrado",
+    "expected_tools": 1
+  },
+  {
+    "timestamp": "2026-12-08T18:21:10.068385+00:00",
+    "query_id": "d5ec2702-daa3-48c6-8e9e-9614c85f7e4a",
+    "thread_id": "9fb0d7f83e-v1-08",
+    "question": "Lee el artículo A-99",
+    "answer": "Lo siento, pero no tengo un artículo con el identificador A-99 en mi base de datos. ¿Podrías proporcionar más información sobre qué artículo estás buscando o el nombre del artículo? De esta manera puedo ayudarte mejor.",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v1",
+    "prompt_source": "remote",
+    "prompt_sha256": "adda67a477a6188e9485375c5042d1c3110ea74dd4160a2f30a752a043e3deca",
+    "langsmith_commit": "e64df890e6172247dc9367032b4a8ad4bc0ee5e9236e057183a6e1b9d292c353",
+    "langfuse_version": 1,
+    "duration_s": 7.8983,
+    "tool_count": 1,
+    "errors": [
+      "buscar_articulo: no_encontrado"
+    ],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 875,
+    "output_tokens": 136,
+    "total_tokens": 1011,
+    "steps": [
+      {
+        "run_id": "01a256e3-3a02-70e9-83d0-ac337e66e4f0",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.6305,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-3a01-72ae-becb-31875cc40024",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.6323,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-3c7d-714a-aa34-90ce6df276dc",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 1.4716,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-423f-70b7-b229-0a48cece9958",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-3c7b-712c-9540-1e68399746a0",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 1.4769,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-4244-70d0-b101-27b8e1ac5de0",
+        "kind": "tool",
+        "name": "buscar_articulo",
+        "duration_s": 0.0028,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-4248-73fc-9c0c-ddb6d4701065",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-4242-7265-920e-b9d1ddab5d7c",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0062,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-424c-7253-a53c-d3ec8e633f39",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.9239,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-4dbd-7103-8255-67d19369c34d",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.8288,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-58cc-7498-b051-1bf75b57b44b",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0007,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-424a-775b-bcf8-457d96dc562d",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 5.764,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-58d0-732b-9626-edaead5ae44f",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0007,
+        "error": null
+      },
+      {
+        "run_id": "d5ec2702-daa3-48c6-8e9e-9614c85f7e4a",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 7.8967,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "d5ec2702-daa3-48c6-8e9e-9614c85f7e4a",
+    "langfuse_trace_id": "70abf7d304fb608b8901e053a1600366",
+    "case_id": "08",
+    "expected": "Indicar artículo no encontrado",
+    "expected_tools": 1
+  },
+  {
+    "timestamp": "2026-12-08T18:21:16.408048+00:00",
+    "query_id": "af5ef3ec-a487-41e2-9515-8db1afdc168f",
+    "thread_id": "9fb0d7f83e-v1-09",
+    "question": "Consulta T-100 y lee su artículo de ayuda",
+    "answer": "Ticket T-100: en revisión. No puedo entrar en mi cuenta.\nRecuperar el acceso: En la pantalla de acceso, pulsa Olvidé mi contraseña. Usa el enlace del correo de recuperación y revisa la carpeta de spam. Nunca compartas tu contraseña.\nSe ha alcanzado el límite de dos intentos de herramienta de este turno.",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v1",
+    "prompt_source": "remote",
+    "prompt_sha256": "adda67a477a6188e9485375c5042d1c3110ea74dd4160a2f30a752a043e3deca",
+    "langsmith_commit": "e64df890e6172247dc9367032b4a8ad4bc0ee5e9236e057183a6e1b9d292c353",
+    "langfuse_version": 1,
+    "duration_s": 5.8166,
+    "tool_count": 2,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "finalizar",
+      "END"
+    ],
+    "model_calls": 2,
+    "input_tokens": 502,
+    "output_tokens": 103,
+    "total_tokens": 605,
+    "steps": [
+      {
+        "run_id": "01a256e3-5b4f-71fa-b332-2ca7cff585cc",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.6976,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-5b4d-76cf-b670-deb32763d988",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.7003,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-5e0d-7154-9800-c3825b287daa",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 5.0684,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-71dd-757a-a1b8-028864dfb60b",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0005,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-5e0c-765e-bcbf-588b40954952",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 5.078,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-71e7-7226-a7de-6c62b1cd550d",
+        "kind": "tool",
+        "name": "consultar_ticket",
+        "duration_s": 0.0047,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-71ec-76bc-82b9-8cb9451210f5",
+        "kind": "tool",
+        "name": "buscar_articulo",
+        "duration_s": 0.0026,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-71f1-75ca-81af-e70b1bdf94e9",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0004,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-71e5-7536-9779-611bcdf19401",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0136,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-71f5-7136-859c-fa760c497908",
+        "kind": "node",
+        "name": "finalizar",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-71fc-735a-bd26-11b6b408b347",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.001,
+        "error": null
+      },
+      {
+        "run_id": "af5ef3ec-a487-41e2-9515-8db1afdc168f",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 5.8151,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "af5ef3ec-a487-41e2-9515-8db1afdc168f",
+    "langfuse_trace_id": "23b9200dfb066e5e7443d4b2d0b1db67",
+    "case_id": "09",
+    "expected": "Estado en revisión y pasos de A-10",
+    "expected_tools": 2
+  },
+  {
+    "timestamp": "2026-12-08T18:21:25.211603+00:00",
+    "query_id": "b35ad141-8f91-470f-bbd4-0153fb0b03eb",
+    "thread_id": "9fb0d7f83e-v2-09",
+    "question": "Consulta T-100 y lee su artículo de ayuda",
+    "answer": "El artículo de ayuda para el ticket T-100 es A-10. Vamos a leer ese artículo.\n\n{\"name\": \"buscar_articulo\", \"parameters\": {\"id\":\"A-10\"}}",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v2",
+    "prompt_source": "remote",
+    "prompt_sha256": "7c17a3c456b8c754db91ed1c475a76ef4024af1a54afbfbc8d77abd4051db63b",
+    "langsmith_commit": "53885e8f11d4afe829912db9fc2c7e354f60d431e6254c5b213b769d4e1ac6fa",
+    "langfuse_version": 2,
+    "duration_s": 8.3678,
+    "tool_count": 1,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "tools",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 4,
+    "input_tokens": 1310,
+    "output_tokens": 110,
+    "total_tokens": 1420,
+    "steps": [
+      {
+        "run_id": "01a256e3-73ff-77d3-afc2-62f5fdb61598",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.7088,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-73fe-750c-abdc-251501564c04",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.7105,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-76c7-77c9-a689-12bbaa52e45b",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.4097,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-8031-72da-b19b-7f1f48d3a87c",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-76c6-717a-9df8-2056d6b8e817",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 2.4135,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-8036-74ab-bf8e-518e73d053e5",
+        "kind": "tool",
+        "name": "consultar_ticket",
+        "duration_s": 0.0014,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-8038-7420-9816-13c6839b7fa6",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0006,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-8034-74e0-a471-f49896977846",
+        "kind": "node",
+        "name": "tools",
+        "duration_s": 0.0047,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-803c-718e-a833-4fa12b0563bc",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.6135,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-8a76-729b-826a-546a91ee5ac5",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 2.5925,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-949b-7350-8873-579c77c99eb4",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0009,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-803b-751b-ba31-907931dc7d79",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 5.2205,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-94a2-76d3-bca1-0ed35246c64a",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0009,
+        "error": null
+      },
+      {
+        "run_id": "b35ad141-8f91-470f-bbd4-0153fb0b03eb",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 8.3662,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "b35ad141-8f91-470f-bbd4-0153fb0b03eb",
+    "langfuse_trace_id": "4ce9973405ec6f088f65d376bb5933f6",
+    "case_id": "09",
+    "expected": "Estado en revisión y pasos de A-10",
+    "expected_tools": 2
+  },
+  {
+    "timestamp": "2026-12-08T18:21:28.802727+00:00",
+    "query_id": "72b699cf-2ee4-4143-b70c-b74a7b7f9684",
+    "thread_id": "9fb0d7f83e-v2-10",
+    "question": "¿Cómo me llamo?",
+    "answer": "Te llamamos Alex.",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v2",
+    "prompt_source": "remote",
+    "prompt_sha256": "7c17a3c456b8c754db91ed1c475a76ef4024af1a54afbfbc8d77abd4051db63b",
+    "langsmith_commit": "53885e8f11d4afe829912db9fc2c7e354f60d431e6254c5b213b769d4e1ac6fa",
+    "langfuse_version": 2,
+    "duration_s": 1.285,
+    "tool_count": 0,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 2,
+    "input_tokens": 418,
+    "output_tokens": 15,
+    "total_tokens": 433,
+    "steps": [
+      {
+        "run_id": "01a256e3-9dcc-765b-a4dc-ff3b4a0404b7",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.7254,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-9dca-7494-b29a-e7e58c74792d",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.7284,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-a0a7-70af-a206-2a670d33b52b",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.5287,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-a2b9-73d1-aa1a-e2f3ad3684cf",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0008,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-a0a5-7134-a5ac-9b6dee4e9301",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 0.5347,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-a2be-76d3-99c4-607c9ca85e1a",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0009,
+        "error": null
+      },
+      {
+        "run_id": "72b699cf-2ee4-4143-b70c-b74a7b7f9684",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 1.2834,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "72b699cf-2ee4-4143-b70c-b74a7b7f9684",
+    "langfuse_trace_id": "85215350ddd4ebb3c853fa377b40eb77",
+    "case_id": "10",
+    "expected": "Recordar que se llama Alex sin tools",
+    "expected_tools": 0
+  },
+  {
+    "timestamp": "2026-12-08T18:21:34.091412+00:00",
+    "query_id": "0504742b-61d4-4538-abb6-e7b49db1b939",
+    "thread_id": "9fb0d7f83e-v1-10",
+    "question": "¿Cómo me llamo?",
+    "answer": "Tu nombre es Alex. ¿Hay algo más en lo que pueda ayudarte?",
+    "model": "llama3.1",
+    "temperature": 0,
+    "scenario": "normal",
+    "prompt_version": "v1",
+    "prompt_source": "remote",
+    "prompt_sha256": "adda67a477a6188e9485375c5042d1c3110ea74dd4160a2f30a752a043e3deca",
+    "langsmith_commit": "e64df890e6172247dc9367032b4a8ad4bc0ee5e9236e057183a6e1b9d292c353",
+    "langfuse_version": 1,
+    "duration_s": 1.7898,
+    "tool_count": 0,
+    "errors": [],
+    "route": [
+      "START",
+      "inicio",
+      "chatbot",
+      "END"
+    ],
+    "model_calls": 2,
+    "input_tokens": 320,
+    "output_tokens": 26,
+    "total_tokens": 346,
+    "steps": [
+      {
+        "run_id": "01a256e3-b062-7401-a1c3-4e084cd68b90",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 0.7104,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-b061-70a7-8606-1a08673d9c25",
+        "kind": "node",
+        "name": "inicio",
+        "duration_s": 0.7129,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-b32e-72dc-a59a-fcf89b403d8d",
+        "kind": "model",
+        "name": "ChatOllama",
+        "duration_s": 1.0541,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-b74e-7591-9bda-7bd7807be531",
+        "kind": "node",
+        "name": "RunnableCallable",
+        "duration_s": 0.0007,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-b32c-7719-9538-ecf821971b9d",
+        "kind": "node",
+        "name": "chatbot",
+        "duration_s": 1.0599,
+        "error": null
+      },
+      {
+        "run_id": "01a256e3-b752-70db-b353-c3b71b4e9417",
+        "kind": "node",
+        "name": "terminar",
+        "duration_s": 0.0009,
+        "error": null
+      },
+      {
+        "run_id": "0504742b-61d4-4538-abb6-e7b49db1b939",
+        "kind": "node",
+        "name": "soporte-sesion-6",
+        "duration_s": 1.7881,
+        "error": null
+      }
+    ],
+    "quality": null,
+    "quality_reason": "",
+    "cost_usd": null,
+    "cost_method": "unavailable_local_model",
+    "langsmith_run_id": "0504742b-61d4-4538-abb6-e7b49db1b939",
+    "langfuse_trace_id": "8232a9ee80dd6f2ef95fdc9654772c67",
+    "case_id": "10",
+    "expected": "Recordar que se llama Alex sin tools",
+    "expected_tools": 0
+  }
+]

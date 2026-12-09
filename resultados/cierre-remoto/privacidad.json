@@ -1,0 +1,85 @@
+{
+  "timestamp": "2026-12-08T22:49:43.369677+00:00",
+  "query_id": "4e0c7e94-62a8-404d-8867-309ef07021c6",
+  "thread_id": "cierre-s6-privacidad-224941",
+  "question": "Mi correo ficticio es [EMAIL_OCULTO]. ¿Qué correo he indicado?",
+  "answer": "[EMAIL_OCULTO]",
+  "model": "llama3.1",
+  "temperature": 0,
+  "scenario": "normal",
+  "prompt_version": "v2",
+  "prompt_source": "remote",
+  "prompt_sha256": "7c17a3c456b8c754db91ed1c475a76ef4024af1a54afbfbc8d77abd4051db63b",
+  "langsmith_commit": "53885e8f11d4afe829912db9fc2c7e354f60d431e6254c5b213b769d4e1ac6fa",
+  "langfuse_version": 2,
+  "duration_s": 1.2037,
+  "tool_count": 0,
+  "errors": [],
+  "route": [
+    "START",
+    "inicio",
+    "chatbot",
+    "END"
+  ],
+  "model_calls": 2,
+  "input_tokens": 412,
+  "output_tokens": 14,
+  "total_tokens": 426,
+  "steps": [
+    {
+      "run_id": "01a257d9-337d-77d7-aabf-73b80dff978b",
+      "kind": "model",
+      "name": "ChatOllama",
+      "duration_s": 0.7162,
+      "error": null
+    },
+    {
+      "run_id": "01a257d9-337c-77de-9951-4ef9a0abdbbe",
+      "kind": "node",
+      "name": "inicio",
+      "duration_s": 0.7178,
+      "error": null
+    },
+    {
+      "run_id": "01a257d9-364d-7000-b082-a37a374f0a26",
+      "kind": "model",
+      "name": "ChatOllama",
+      "duration_s": 0.471,
+      "error": null
+    },
+    {
+      "run_id": "01a257d9-3826-7780-8365-f44cce510063",
+      "kind": "node",
+      "name": "RunnableCallable",
+      "duration_s": 0.0005,
+      "error": null
+    },
+    {
+      "run_id": "01a257d9-364c-7380-a2f8-36bad9c80de7",
+      "kind": "node",
+      "name": "chatbot",
+      "duration_s": 0.4758,
+      "error": null
+    },
+    {
+      "run_id": "01a257d9-3829-7012-9ed5-913d9b18029e",
+      "kind": "node",
+      "name": "terminar",
+      "duration_s": 0.0006,
+      "error": null
+    },
+    {
+      "run_id": "4e0c7e94-62a8-404d-8867-309ef07021c6",
+      "kind": "node",
+      "name": "soporte-sesion-6",
+      "duration_s": 1.2029,
+      "error": null
+    }
+  ],
+  "quality": null,
+  "quality_reason": "",
+  "cost_usd": null,
+  "cost_method": "unavailable_local_model",
+  "langsmith_run_id": "4e0c7e94-62a8-404d-8867-309ef07021c6",
+  "langfuse_trace_id": "33fa4b747f8a2a233fd8cbf770f36654"
+}

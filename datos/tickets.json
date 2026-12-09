@@ -1,0 +1,4 @@
+{
+  "T-100": {"asunto": "No puedo entrar en mi cuenta", "estado": "en revisión", "articulo_id": "A-10"},
+  "T-101": {"asunto": "No encuentro mi pedido de matcha", "estado": "resuelto", "articulo_id": "A-20"}
+}

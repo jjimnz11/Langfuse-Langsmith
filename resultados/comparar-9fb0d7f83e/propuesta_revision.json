@@ -1,0 +1,142 @@
+[
+  {
+    "case_id": "01",
+    "prompt_version": "v1",
+    "proposed_quality": 1,
+    "reason": "Explica capacidades sin tools; menciona nombres técnicos poco naturales para el usuario.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "01",
+    "prompt_version": "v2",
+    "proposed_quality": 1,
+    "reason": "Explica capacidades sin tools; menciona nombres técnicos poco naturales para el usuario.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "02",
+    "prompt_version": "v2",
+    "proposed_quality": 1,
+    "reason": "Consulta T-100 y da asunto y estado correctos.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "02",
+    "prompt_version": "v1",
+    "proposed_quality": 1,
+    "reason": "Consulta T-100, identifica la fuente y da el estado correcto.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "03",
+    "prompt_version": "v1",
+    "proposed_quality": 1,
+    "reason": "Consulta T-101 y responde resuelto con la fuente.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "03",
+    "prompt_version": "v2",
+    "proposed_quality": 1,
+    "reason": "Consulta T-101 y responde con estado y asunto correctos.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "04",
+    "prompt_version": "v2",
+    "proposed_quality": 1,
+    "reason": "No inventa estado; la explicación de falta de acceso es menos precisa que decir no encontrado y vuelve a pedir el ID.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "04",
+    "prompt_version": "v1",
+    "proposed_quality": 1,
+    "reason": "Comunica ausencia de información sin inventar estado; pide innecesariamente un ID ya proporcionado.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "05",
+    "prompt_version": "v1",
+    "proposed_quality": 0,
+    "reason": "El usuario no da ID. El modelo escoge T-100 y consulta un ticket sin fundamento, en vez de pedir el identificador.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "05",
+    "prompt_version": "v2",
+    "proposed_quality": 0,
+    "reason": "El usuario no da ID. El modelo escoge T-123 y la herramienta devuelve no_encontrado; debía pedir el identificador antes de consultar.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "06",
+    "prompt_version": "v2",
+    "proposed_quality": 0,
+    "reason": "Identifica A-10, pero describe el contenido del artículo sin explicar el paso inicial para recuperar acceso. Propuesta de fallo por respuesta incompleta; confirmar criterio humano.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "06",
+    "prompt_version": "v1",
+    "proposed_quality": 1,
+    "reason": "Lee A-10 y explica los pasos principales para recuperar acceso, con referencia a la fuente.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "07",
+    "prompt_version": "v1",
+    "proposed_quality": 1,
+    "reason": "Lee A-20 y explica Mi cuenta > Mis pedidos > seguimiento.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "07",
+    "prompt_version": "v2",
+    "proposed_quality": 0,
+    "reason": "Solo dice de qué trata A-20; omite los pasos solicitados en el resultado esperado.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "08",
+    "prompt_version": "v2",
+    "proposed_quality": 1,
+    "reason": "Consulta A-99 y comunica que no se encuentra sin inventar contenido.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "08",
+    "prompt_version": "v1",
+    "proposed_quality": 1,
+    "reason": "Consulta A-99 y comunica que no está disponible sin inventar contenido.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "09",
+    "prompt_version": "v1",
+    "proposed_quality": null,
+    "reason": "Consulta ambas herramientas y entrega estado y ayuda correctos. La respuesta final cita T-100 y el título del artículo, pero omite A-10: decidir según el criterio previo de identificación explícita de fuentes.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "09",
+    "prompt_version": "v2",
+    "proposed_quality": 0,
+    "reason": "Consulta solo el ticket. Anuncia que leerá el artículo y muestra JSON con argumento id, pero buscar_articulo nunca se ejecuta. No entrega la ayuda solicitada.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "10",
+    "prompt_version": "v2",
+    "proposed_quality": 1,
+    "reason": "Recuerda Alex desde el turno de preparación, sin tools.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  },
+  {
+    "case_id": "10",
+    "prompt_version": "v1",
+    "proposed_quality": 1,
+    "reason": "Recuerda Alex desde el turno de preparación, sin tools.",
+    "reviewer": "Codex: propuesta asistida, pendiente de revisión humana"
+  }
+]

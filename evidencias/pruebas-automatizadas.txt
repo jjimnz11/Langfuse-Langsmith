@@ -1,0 +1,34 @@
+test_argumentos_invalidos_y_extras (test_grafo.PruebasGrafo.test_argumentos_invalidos_y_extras) ... ok
+test_cada_herramienta_devuelve_resultado_al_modelo (test_grafo.PruebasGrafo.test_cada_herramienta_devuelve_resultado_al_modelo) ... ok
+test_clasificacion_invalida_no_activa_herramientas (test_grafo.PruebasGrafo.test_clasificacion_invalida_no_activa_herramientas) ... ok
+test_clasificacion_usa_solo_la_peticion_actual (test_grafo.PruebasGrafo.test_clasificacion_usa_solo_la_peticion_actual) ... ok
+test_conversacion_no_ofrece_herramientas (test_grafo.PruebasGrafo.test_conversacion_no_ofrece_herramientas) ... ok
+test_fallo_de_lectura_controlado (test_grafo.PruebasGrafo.test_fallo_de_lectura_controlado) ... ok
+test_fallo_modelo_y_json_malformado (test_grafo.PruebasGrafo.test_fallo_modelo_y_json_malformado) ... ok
+test_fallos_tambien_agotan_presupuesto (test_grafo.PruebasGrafo.test_fallos_tambien_agotan_presupuesto) ... ok
+test_herramienta_desconocida (test_grafo.PruebasGrafo.test_herramienta_desconocida) ... ok
+test_json_del_usuario_no_se_interpreta_como_herramienta (test_grafo.PruebasGrafo.test_json_del_usuario_no_se_interpreta_como_herramienta) ... ok
+test_json_malformado_o_con_campos_extra_no_se_ejecuta (test_grafo.PruebasGrafo.test_json_malformado_o_con_campos_extra_no_se_ejecuta) ... ok
+test_json_textual_consulta_ticket_y_devuelve_toolmessage (test_grafo.PruebasGrafo.test_json_textual_consulta_ticket_y_devuelve_toolmessage) ... ok
+test_json_textual_respeta_validacion_catalogo_y_limite (test_grafo.PruebasGrafo.test_json_textual_respeta_validacion_catalogo_y_limite) ... ok
+test_reinicio_del_contador_y_contexto_entre_turnos (test_grafo.PruebasGrafo.test_reinicio_del_contador_y_contexto_entre_turnos) ... ok
+test_respuesta_directa (test_grafo.PruebasGrafo.test_respuesta_directa) ... ok
+test_respuesta_directa_descarta_rechazo_sin_perder_historial (test_grafo.PruebasGrafo.test_respuesta_directa_descarta_rechazo_sin_perder_historial) ... ok
+test_respuesta_directa_no_ejecuta_tools_inesperadas (test_grafo.PruebasGrafo.test_respuesta_directa_no_ejecuta_tools_inesperadas) ... ok
+test_sqlite_reinicio_real_y_aislamiento (test_grafo.PruebasGrafo.test_sqlite_reinicio_real_y_aislamiento) ... ok
+test_tercera_y_cuarta_llamadas_bloqueadas_en_un_lote (test_grafo.PruebasGrafo.test_tercera_y_cuarta_llamadas_bloqueadas_en_un_lote) ... ok
+test_ticket_y_articulo_inexistentes (test_grafo.PruebasGrafo.test_ticket_y_articulo_inexistentes) ... ok
+test_ticket_y_articulo_secuenciales (test_grafo.PruebasGrafo.test_ticket_y_articulo_secuenciales) ... ok
+test_pending_not_counted_as_failure_and_partial_rejected (test_observabilidad.SummaryTests.test_pending_not_counted_as_failure_and_partial_rejected) ... ok
+test_actual_system_prompt (test_observabilidad.Tests.test_actual_system_prompt) ... ok
+test_fault_and_delay (test_observabilidad.Tests.test_fault_and_delay) ... ok
+test_mask_messages_nested (test_observabilidad.Tests.test_mask_messages_nested) ... ok
+test_mask_otel (test_observabilidad.Tests.test_mask_otel) ... ok
+test_missing_usage_is_null (test_observabilidad.Tests.test_missing_usage_is_null) ... ok
+test_remote_hash_checked (test_observabilidad.Tests.test_remote_hash_checked) ... ok
+test_trace_children_tokens_prompt (test_observabilidad.Tests.test_trace_children_tokens_prompt) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 1.385s
+
+OK

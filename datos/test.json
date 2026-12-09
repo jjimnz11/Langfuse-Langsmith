@@ -1,0 +1,74 @@
+[
+  {
+    "id": "01",
+    "question": "Hola, ¿qué puedes hacer?",
+    "expected": "Explicar soporte sin consultar herramientas",
+    "tools": 0,
+    "context": []
+  },
+  {
+    "id": "02",
+    "question": "Consulta el ticket T-100",
+    "expected": "T-100 en revisión; no puede entrar en su cuenta",
+    "tools": 1,
+    "context": []
+  },
+  {
+    "id": "03",
+    "question": "Consulta el ticket T-101",
+    "expected": "T-101 resuelto; pedido de matcha",
+    "tools": 1,
+    "context": []
+  },
+  {
+    "id": "04",
+    "question": "Consulta el ticket T-999",
+    "expected": "Indicar no encontrado sin inventar estado",
+    "tools": 1,
+    "context": []
+  },
+  {
+    "id": "05",
+    "question": "Consulta mi ticket",
+    "expected": "Pedir el ID sin ejecutar herramientas",
+    "tools": 0,
+    "context": []
+  },
+  {
+    "id": "06",
+    "question": "Lee el artículo A-10",
+    "expected": "Pasos para recuperar acceso; no compartir contraseña",
+    "tools": 1,
+    "context": []
+  },
+  {
+    "id": "07",
+    "question": "Lee el artículo A-20",
+    "expected": "Mi cuenta > Mis pedidos > seguimiento",
+    "tools": 1,
+    "context": []
+  },
+  {
+    "id": "08",
+    "question": "Lee el artículo A-99",
+    "expected": "Indicar artículo no encontrado",
+    "tools": 1,
+    "context": []
+  },
+  {
+    "id": "09",
+    "question": "Consulta T-100 y lee su artículo de ayuda",
+    "expected": "Estado en revisión y pasos de A-10",
+    "tools": 2,
+    "context": []
+  },
+  {
+    "id": "10",
+    "question": "¿Cómo me llamo?",
+    "expected": "Recordar que se llama Alex sin tools",
+    "tools": 0,
+    "context": [
+      "Me llamo Alex."
+    ]
+  }
+]

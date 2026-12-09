@@ -1,0 +1,18 @@
+{
+  "v1": {
+    "cases": 10,
+    "mean_duration_s": 7.84738,
+    "total_tokens": 8752,
+    "tools": 9,
+    "turns_with_errors": 2,
+    "missing_costs": 10
+  },
+  "v2": {
+    "cases": 10,
+    "mean_duration_s": 7.21562,
+    "total_tokens": 12168,
+    "tools": 8,
+    "turns_with_errors": 3,
+    "missing_costs": 10
+  }
+}

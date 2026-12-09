@@ -1,0 +1,18 @@
+{
+  "scenario": "fallo",
+  "langsmith_steps": 14,
+  "langfuse_steps": 14,
+  "model_calls": 4,
+  "langsmith_run_id": "36334eb0-767d-4b47-9795-41707bfd21d0",
+  "langfuse_trace_id": "fa6326325de7d1dc9cec6fd925594d62",
+  "tool_node": "tools > consultar_ticket",
+  "local_tool_steps": [
+    {
+      "run_id": "01a257d3-f9b2-774a-b5ef-6c904b48f3bf",
+      "kind": "tool",
+      "name": "consultar_ticket",
+      "duration_s": 0.0083,
+      "error": "TimeoutError"
+    }
+  ]
+}
